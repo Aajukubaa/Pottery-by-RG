@@ -9,14 +9,14 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#ece4d5">
 <meta name="description" content="Hand-built wabi-sabi ceramics, made once each. Bowls, dishes, plates and vases from Pottery by RG, sold on Etsy and posted with Royal Mail.">
-<link rel="canonical" href="https://YOUR-SITE-URL/">
+<link rel="canonical" href="https://aajukubaa.github.io/Pottery-by-RG/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pottery by RG | Hand-built wabi-sabi ceramics">
 <meta property="og:description" content="Each piece is made once, and it shows. Shop the collection on Etsy.">
-<meta property="og:url" content="https://YOUR-SITE-URL/">
+<meta property="og:url" content="https://aajukubaa.github.io/Pottery-by-RG/">
 <meta name="twitter:card" content="summary">
 <!-- Google Search Console: paste your verification tag on the next line, e.g. meta name="google-site-verification" content="CODE" -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Pottery by RG","description":"Hand-built wabi-sabi ceramics, made once each.","url":"https://YOUR-SITE-URL/","sameAs":["https://www.etsy.com/uk/shop/PotterybyRG","https://www.instagram.com/pottery_by_rg/","https://www.pinterest.com/PotterybyRG/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Pottery by RG","description":"Hand-built wabi-sabi ceramics, made once each.","url":"https://aajukubaa.github.io/Pottery-by-RG/","sameAs":["https://www.etsy.com/uk/shop/PotterybyRG","https://www.instagram.com/pottery_by_rg/","https://www.pinterest.com/PotterybyRG/"]}</script>
 <title>Pottery by RG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -714,6 +714,16 @@ footer .assist-link{color:#f0b093}
 .btn.wait{opacity:.6;pointer-events:none}
 .sync{margin-top:1rem}
 [hidden]{display:none!important}
+
+/* privacy policy / long-form text */
+.prose-in{max-width:46rem}.prose-in h3{margin:2rem 0 .4rem;font-size:1.3rem}.prose-in p,.prose-in li{color:var(--ink-2)}.prose-in ul{padding-left:1.2rem}.prose-in li{margin:.35rem 0}.prose-in a{color:var(--terra,var(--accent,inherit));text-decoration:underline;text-underline-offset:3px}
+.p-table{border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:.94rem;margin:.6rem 0}.p-table>div{display:grid;grid-template-columns:1.1fr 1.6fr .8fr;gap:.8rem;padding:.7rem .95rem;border-top:1px solid var(--line)}.p-table>div:first-child{border-top:0;background:color-mix(in srgb,var(--line) 45%,transparent);font:500 .74rem/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:620px){.p-table>div{grid-template-columns:1fr;gap:.25rem}.p-table>div:first-child{display:none}.p-table [role=cell]:last-child{font-size:.82rem;opacity:.8}}
+.consent{margin:.2rem 0 .4rem}.consent a{text-decoration:underline}
+footer .f-base a{text-decoration:underline;text-underline-offset:3px}
+
+.card .ext{display:inline-block;margin:.2rem 0 .1rem;font:500 .78rem/1.4 var(--f-mono);text-decoration:underline;text-underline-offset:3px;color:inherit;opacity:.85}
+.etsy-attr{max-width:62ch}
 </style>
 </head>
 <body>
@@ -726,7 +736,7 @@ footer .assist-link{color:#f0b093}
 <div class="bar-end">
 <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
 <button class="icon-btn" id="acctBtn" type="button" aria-label="Sign in or create an account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.8 3.5-6 7-6s6.4 2.2 7 6"/></svg><span class="dot" id="acctDot"></span></button>
-<button class="icon-btn" id="cartBtn" type="button" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartBadge">0</span></button>
+<button class="icon-btn" id="cartBtn" type="button" aria-label="Shortlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartBadge">0</span></button>
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></div></header>
 <main>
@@ -743,8 +753,8 @@ footer .assist-link{color:#f0b093}
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
       </div>
       <dl class="facts">
-        <div><dt>On the shelf</dt><dd id="fCount">80</dd></div>
-        <div><dt>Priced from</dt><dd id="fPrice">£10</dd></div>
+        <div><dt>On the shelf</dt><dd id="fCount">–</dd></div>
+        <div><dt>Priced from</dt><dd id="fPrice">–</dd></div>
         <div><dt>Posted with</dt><dd>Royal Mail</dd></div>
       </dl>
     </div>
@@ -770,7 +780,7 @@ footer .assist-link{color:#f0b093}
       <div class="l">
         <p class="eyebrow">On the shelf now</p>
         <h2 id="h-coll">Featured collection</h2>
-        <p>Every piece is one of a kind. Numbers match the studio inventory, and names follow the studio's own scheme: glaze | size.</p>
+        <p>Every piece is one of a kind. This page shows what is in the Etsy shop right now, with the photographs, prices and details taken straight from each listing.</p>
       </div>
       <p class="count" id="count" aria-live="polite"></p>
     </div>
@@ -780,7 +790,7 @@ footer .assist-link{color:#f0b093}
         <div class="swatches" id="swatches" role="group" aria-label="Filter by glaze colour"><span class="label" style="margin-right:.3rem">Glaze</span></div>
         <label class="sort"><span class="label">Sort</span>
           <select id="sort">
-            <option value="studio">Studio number</option>
+            <option value="studio">Newest first</option>
             <option value="low">Price, low to high</option>
             <option value="high">Price, high to low</option>
           </select>
@@ -788,10 +798,9 @@ footer .assist-link{color:#f0b093}
       </div>
     </div>
     <ul class="grid" id="grid"></ul>
-    <section class="live-extra" id="liveExtra" hidden><h3>New on Etsy</h3><p class="fine">Recent listings that are not in the inventory above. Photos and prices come straight from the shop.</p><ul class="grid xtra" id="liveGrid"></ul></section>
     <div class="more">
       <button class="btn btn-ghost" id="moreBtn" type="button">Show more pieces</button>
-      <p class="fine" id="liveNote" aria-live="polite">Pieces here are drawn from the studio inventory while photographs are being shot. Open a piece for its own page, or add it to your basket.</p>
+      <p class="fine" id="liveNote" aria-live="polite">Loading the shop…</p><p class="fine etsy-attr">The term ‘Etsy’ is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
     </div>
   </div>
 </section>
@@ -873,6 +882,114 @@ footer .assist-link{color:#f0b093}
 <p class="team-note">Questions about a piece, a custom idea or a market date? The studio answers its own email.</p>
 <div class="cta-row" style="margin-top:1.2rem"><a class="btn" href="mailto:radhikagoyalbhuchar@gmail.com">Write to the studio</a><a class="btn btn-ghost" href="#process">See how it is made</a></div>
 </section></div>
+<div class="page" data-page="privacy" hidden><section class="wrap prose" aria-labelledby="h-priv"><div class="pagehead"><p class="eyebrow">Your data</p><h2 id="h-priv">Privacy policy</h2></div><div class="prose-in"><p class="lede">This explains what Pottery by RG collects, why, who else sees it, and how to take it back. It is written to be read, not skimmed past.</p>
+<p class="fine">Last updated 25 November 2026</p>
+
+<h3>Who this is about</h3>
+<p>Pottery by RG is a one-person ceramics studio run by Radhika Goyal Bhuchar in the United Kingdom. She is the person responsible for your data (the &#8220;controller&#8221; in UK data protection law). You can reach her at <a href="mailto:radhikagoyalbhuchar@gmail.com">radhikagoyalbhuchar@gmail.com</a>.</p>
+
+<h3>The short version</h3>
+<ul>
+<li>You can browse the whole site and the Android app without an account, and without giving any personal details.</li>
+<li>Buying happens on Etsy, not here. This site never receives personal details about Etsy customers. Etsy handles your payment, address and order. This site never sees them.</li>
+<li>An account is optional. It stores only what you give it, so your preferences follow you between devices.</li>
+<li>Emails are off until you switch them on, and you choose which kinds.</li>
+<li>No advertising, no tracking pixels, no analytics, and your data is never sold.</li>
+<li>You can see, change or delete your account data at any time.</li>
+</ul>
+
+<h3>What is collected, and why</h3>
+<div class="p-table" role="table" aria-label="Data collected">
+<div role="row"><b role="columnheader">What</b><b role="columnheader">Why</b><b role="columnheader">Basis</b></div>
+<div role="row"><span role="cell">Email address, and a password or passkey, when you create an account</span><span role="cell">To make your account, sign you in, and let you reset a password. Passwords are never stored in readable form, and passkeys only keep a public key.</span><span role="cell">Contract (providing the account you asked for)</span></div>
+<div role="row"><span role="cell">Your name, if you give it</span><span role="cell">To greet you in your account.</span><span role="cell">Contract</span></div>
+<div role="row"><span role="cell">Sign-in with Google or Apple, if you use it</span><span role="cell">Google or Apple tells us your verified email address and, if you allow it, your name. We receive nothing else from them.</span><span role="cell">Contract</span></div>
+<div role="row"><span role="cell">Questionnaire answers: the kinds of pieces and glazes you like</span><span role="cell">To put pieces you might like first. You can skip the questions, and change them any time.</span><span role="cell">Consent</span></div>
+<div role="row"><span role="cell">Pieces you have &#8220;kept&#8221;, and studio codes saved to your account</span><span role="cell">So your shelf and your discount codes are there on every device you sign in on.</span><span role="cell">Contract</span></div>
+<div role="row"><span role="cell">Email preferences, and the time you chose them</span><span role="cell">To send only the emails you asked for, and to prove you asked.</span><span role="cell">Consent</span></div>
+<div role="row"><span role="cell">Emails you receive from the studio (only if you opted in)</span><span role="cell">The kinds you picked: new drops, restock alerts, seasonal previews or the journal. Each one has an unsubscribe link, and you can also switch them off in your account.</span><span role="cell">Consent</span></div>
+<div role="row"><span role="cell">Account emails: verify your address, reset a password</span><span role="cell">These are needed for the account to work. They are not marketing.</span><span role="cell">Contract</span></div>
+</div>
+
+<h3>What stays on your device</h3>
+<p>The site saves a few small notes in your browser or app, and these never leave it unless you have an account: your light or dark choice, your basket, the pieces you have kept, and a studio code you have applied. If you sign in, kept pieces and codes are also saved to your account. Clearing your browser data, or using &#8220;Clear site data&#8221; in Android settings, removes these local notes. The site uses no advertising or tracking cookies.</p>
+
+<h3>The products you see</h3>
+<p>Every piece shown here is read from the public Etsy shop. The titles, photographs, prices and descriptions are Etsy&#8217;s, copied across every few hours. Nothing about you is sent to Etsy by this site just from browsing, but when you open a photograph or follow a View on Etsy button, your browser contacts Etsy directly, and Etsy&#8217;s own privacy policy then applies. The checkout, payment and delivery address are handled only by Etsy.</p>
+
+<h3>Who else handles your data</h3>
+<ul>
+<li><b>Supabase</b> stores account data (email, name, preferences, kept pieces, codes) and runs sign-in and passkeys. It acts for us under its data processing terms.</li>
+<li><b>Google and Apple</b> only if you choose to sign in with them.</li>
+<li><b>An email service</b> delivers account emails, and any marketing emails you opted into.</li>
+<li><b>GitHub Pages</b> hosts this website, so it sees the technical details any web host sees (your IP address and the pages requested).</li>
+<li><b>Google Fonts</b> supplies the typefaces, so your browser contacts Google to fetch them.</li>
+<li><b>Etsy</b> supplies the photographs and takes the order, as above.</li>
+<li><b>Instagram and Pinterest</b> are only links. Following one takes you to their sites and their policies.</li>
+<li><b>Google Play</b>, if you installed the Android app from there. Google tells the studio how many people installed it, and nothing that identifies you.</li>
+</ul>
+<p>Some of these providers process data outside the UK. Where they do, they rely on the legal safeguards UK law accepts for that, such as approved standard contract terms. Your data is never sold, and never shared for advertising.</p>
+
+<h3>How long it is kept</h3>
+<p>Account data is kept for as long as you have the account. If you delete the account, your profile, kept pieces, codes and email preferences are erased straight away. Sign-in providers and the email service may keep short technical logs for a limited time afterwards. Emails you sent to the studio are kept for as long as the conversation needs, and then deleted.</p>
+
+<h3>Your choices and rights</h3>
+<p>Under UK data protection law you can ask to see what is held about you, correct it, have it erased, restrict or object to how it is used, receive a copy you can move elsewhere, and withdraw consent whenever you gave it. Most of this you can do yourself:</p>
+<ul>
+<li><b>Change or remove anything</b>: in the Account page, edit your name, answers, email choices and kept pieces.</li>
+<li><b>Delete your account</b>: the Account page has a &#8220;Delete my account&#8221; button, which erases the account data described above. Nothing needs to be emailed.</li>
+<li><b>Ask for a copy, or anything else</b>: write to <a href="mailto:radhikagoyalbhuchar@gmail.com">radhikagoyalbhuchar@gmail.com</a>. You will get an answer within one month.</li>
+<li><b>Complain</b>: you can also contact the Information Commissioner&#8217;s Office (ico.org.uk), the UK data protection regulator, if you feel something has gone wrong.</li>
+</ul>
+
+<h3>Children</h3>
+<p>The site is for people buying pottery, and accounts are not meant for anyone under 16. If you are a parent and think a child has made an account, write to the address above and it will be deleted.</p>
+
+<h3>Security</h3>
+<p>Connections to the site and the account service are encrypted. Passwords are hashed, and passkeys mean there is no password to steal. No system is perfectly safe, so if something affecting your data ever goes wrong, you will be told what happened and what to do.</p>
+
+<h3>Changes to this page</h3>
+<p>If this policy changes in a way that matters, the date at the top changes too, and if it affects the emails you receive, you will be told first. Older wording is never applied to new data.</p>
+
+<h3>Etsy</h3>
+<p class="etsy-attr-p">The term &#8216;Etsy&#8217; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
+</div></section></div>
+<div class="page" data-page="terms" hidden><section class="wrap prose" aria-labelledby="h-terms"><div class="pagehead"><p class="eyebrow">The rules</p><h2 id="h-terms">Terms of use</h2></div><div class="prose-in"><p class="lede">The plain rules for using this website and app. Pottery by RG sells its pottery on Etsy, and this site is a showcase that leads there.</p>
+<p class="fine">Last updated 25 November 2026</p>
+
+<h3>Who we are</h3>
+<p>This site is run by Radhika Goyal Bhuchar, trading as Pottery by RG, in the United Kingdom. Questions, problems or requests: <a href="mailto:radhikagoyalbhuchar@gmail.com">radhikagoyalbhuchar@gmail.com</a>. Replies usually come within a few working days.</p>
+
+<h3>Buying happens on Etsy</h3>
+<p>You cannot pay on this site. Every piece is bought from its listing on the Pottery by RG Etsy shop, and your order, payment, postage, returns and any dispute are covered by Etsy&#8217;s terms and the shop&#8217;s policies on Etsy. Picking a piece on this site, or saving it to your shortlist, does not reserve it. Each piece is made once, so it can sell on Etsy at any moment.</p>
+
+<h3>Where the product details come from</h3>
+<p>Titles, photographs, prices, descriptions and availability are copied from the Etsy shop every few hours. The Etsy listing is always the final word. If anything here differs from the listing, the listing applies. Photographs and descriptions belong to the studio, and you may not copy or resell them without asking.</p>
+<p>Etsy does not run, endorse or certify this site.</p>
+<p class="etsy-attr-p">The term &#8216;Etsy&#8217; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>
+
+<h3>Accounts</h3>
+<p>An account is optional and free. Please give true details, keep your sign-in safe, and tell us if you think someone else has used your account. You can delete your account at any time from the Account page. We may close accounts that are used to cause harm or abuse the site. How your data is handled is explained in the <a href="#privacy">privacy policy</a>.</p>
+
+<h3>Studio codes</h3>
+<p>A studio code saved to your account is a gift from the studio. It only works where the studio has set it up as a coupon on Etsy, you enter it there yourself, and it may have an end date or limits. Codes have no cash value, and the studio can change or withdraw them.</p>
+
+<h3>Using the site fairly</h3>
+<ul>
+<li>Do not try to break, overload or probe the site or its accounts, or collect its content automatically.</li>
+<li>Do not use it to harm others, or to pretend to be the studio or Etsy.</li>
+<li>The text, design, drawings and photographs are the studio&#8217;s, except where they come from other people and say so. Linking to the site is welcome.</li>
+</ul>
+
+<h3>The store assistant</h3>
+<p>The assistant answers questions about postage, care and drops. Treat it as a helpful guide. For a price, stock or a promise about an order, the Etsy listing or the studio&#8217;s email is what counts.</p>
+
+<h3>Liability</h3>
+<p>The site is provided as it is, and we try to keep it accurate and available, but we cannot promise it will never contain a mistake or be down. Nothing here limits rights you have by law as a consumer, or liability that cannot lawfully be limited. Subject to that, the studio is not responsible for losses that were not a foreseeable result of something we did wrong.</p>
+
+<h3>Changes and the law</h3>
+<p>If these terms change in a way that matters, the date above changes. These terms are governed by the law of England and Wales, and the courts of England and Wales can hear any dispute, although if you live elsewhere in the UK you may also use your local courts.</p>
+</div></section></div>
 <div class="page" data-page="account" hidden><section class="wrap acct" id="acctRoot" aria-label="Account"></section></div>
 </main>
 <svg class="foot-edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 V26 C140,6 260,40 420,24 S700,4 880,22 S1180,42 1320,20 S1420,14 1440,22 V48Z"/></svg>
@@ -918,7 +1035,7 @@ footer .assist-link{color:#f0b093}
         </div>
       </div>
     </div>
-    <p class="fine etsy-attr" id="etsyAttr" hidden>The term ‘Etsy’ is a trademark of Etsy, Inc. This application uses Etsy’s API, but is not endorsed or certified by Etsy.</p><div class="f-base"><span>Made by hand. Made once.</span><span>&copy; 2026 Pottery by RG</span></div>
+    <p class="fine etsy-attr" id="etsyAttr">The term ‘Etsy’ is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p><div class="f-base"><span>Made by hand. Made once.</span><span>&copy; 2026 Pottery by RG &middot; <a href="#privacy">Privacy policy</a> &middot; <a href="#terms">Terms of use</a></span></div>
   </div>
 </footer>
 
@@ -934,11 +1051,11 @@ footer .assist-link{color:#f0b093}
 
 
 <div class="scrim" id="scrim"></div>
-<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Basket">
-<div class="cart-h"><div><h2>Basket</h2><p class="label" id="cartCount"></p></div><button class="icon-btn" id="cartClose" type="button" aria-label="Close basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Shortlist">
+<div class="cart-h"><div><h2>Shortlist</h2><p class="label" id="cartCount"></p></div><button class="icon-btn" id="cartClose" type="button" aria-label="Close shortlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <ul class="cart-list" id="cartList"></ul>
-<div class="cart-empty" id="cartEmpty"><p>Your basket is empty. Every piece on the shelf is one of a kind, so there is only ever one of each.</p><button class="btn btn-ghost btn-sm" id="cartKeep" type="button">Browse the collection</button></div>
-<div class="cart-f" id="cartFoot" hidden><button class="assist-link" type="button" data-assist="shipping">Questions about postage?</button><form class="promo" id="promoForm"><label class="label" for="promoIn">Promo code</label><div><input id="promoIn" autocomplete="off" placeholder="Enter a saved code"><button class="btn btn-sm" type="submit">Apply</button></div></form><div class="chips-s" id="promoChips"></div><p class="promo-off" id="cartDisc" hidden></p><div class="sub"><span class="label">Total</span><b id="cartTotal"></b></div><p class="fine">This basket is a shortlist for now. Postage is worked out and payment is taken on Etsy, where the studio sells.</p><a class="btn" id="cartCheckout" href="#" target="_blank" rel="noopener">Continue on Etsy</a></div>
+<div class="cart-empty" id="cartEmpty"><p>Your shortlist is empty. Save the pieces you like here, then buy each one from its Etsy listing. Every piece is one of a kind, so there is only ever one of each.</p><button class="btn btn-ghost btn-sm" id="cartKeep" type="button">Browse the collection</button></div>
+<div class="cart-f" id="cartFoot" hidden><button class="assist-link" type="button" data-assist="shipping">Questions about postage?</button><div class="chips-s" id="promoChips"></div><p class="fine">This is a list to help you decide, not a checkout. Each piece is bought on Etsy from its own listing, where the price, postage and stock are confirmed and payment is taken.</p><a class="btn btn-ghost" id="cartCheckout" href="#" target="_blank" rel="noopener">Visit the Etsy shop</a></div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="fab" id="fab" type="button" aria-label="Ask the store assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/></svg><span>Ask the studio</span></button>
@@ -960,23 +1077,20 @@ var PHOTOS={};
    The Supabase anon key is designed to be public. The Etsy key is NOT, it lives in GitHub Secrets (see the setup guide). */
 var CONFIG={
   etsy:{
-    mode:'static',                 /* 'static' = studio inventory only | 'feed' = read data/listings.json | 'api' = read a proxy you host */
-    feedUrl:'data/listings.json',  /* written by the GitHub Action in .github/workflows/sync-etsy.yml */
+    mode:'feed',                   /* 'feed' = every product comes from data/listings.json (the Etsy shop) | 'api' = same JSON from a proxy you host */
+    feedUrl:'data/listings.json',  /* written by the GitHub Action in .github/workflows/sync-etsy.yml, every 3 hours */
     proxyUrl:'',                   /* only for mode 'api': a Cloudflare Worker / serverless URL that returns the same JSON */
-    maxAgeHours:6,                 /* Etsy API terms: listing details may be shown at most 6 hours behind Etsy */
-    useImages:true,                /* show the Etsy listing photo instead of the drawing */
-    unmatched:'unknown',           /* a piece with no matching listing: 'unknown' (no claim) or 'sold' */
-    map:{}                         /* optional manual links, piece number to Etsy listing id: {62:1234567890} */
+    maxAgeHours:6,                 /* Etsy API terms: listing details may not be shown more than 6 hours older than on Etsy. Past this age the page shows no listing details at all. Do not raise it. */
+    useImages:true                 /* the Etsy listing photos are the product photos */
   },
   auth:{
-    provider:'supabase',              /* 'local' = this browser only (preview) | 'supabase' = real accounts, synced across devices */
+    provider:'supabase',           /* 'local' = this browser only (preview) | 'supabase' = real accounts, synced across devices */
     supabase:{url:'https://roasalbmhwybfbyshzfe.supabase.co',anonKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvYXNhbGJtaHd5YmZieXNoemZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMzA2NzksImV4cCI6MjExMzkwNjY3OX0.V2ax9BhTzn25zIpTTFoOoBz3-3IvqnQFuw-koE3kSiE'},
     social:{google:true,apple:true},   /* shown only when provider is 'supabase' and the provider is enabled in the Supabase dashboard */
     passkeys:true,
     siteUrl:'https://aajukubaa.github.io/Pottery-by-RG/'                     /* your live address, used for email links, e.g. https://username.github.io/repo/ */
   }
 };
-var DATA=[[1, "Olive chip and dip", "Medium", "Brick red", 30, ""], [2, "Diya Bowl x3", "Small", "Brick red", 15, ""], [3, "Pouring bowl", "Medium", "Brick red", 30, ""], [4, "Bud Vase", "Small", "Brick red", 25, ""], [5, "Trinket dish", "Medium", "Black", 30, "Spikey rim"], [6, "Bowl", "Medium", "Black", 20, ""], [7, "Wonky bowl", "Medium", "Brown", 25, ""], [8, "Bud Vase", "Small", "Brown/ white", 30, ""], [9, "Bowl", "Medium", "Brown/ white", 20, ""], [10, "Moon bowl", "Medium", "Blue/ white", 30, ""], [11, "Bowl", "Medium", "Noriko Nori", 30, "Glaze drip on side"], [12, "Bowl", "Medium", "Green/ white", 25, ""], [13, "Bowl", "Small", "Green/ white", 20, ""], [14, "Bowl", "Small", "Green/ white", 25, ""], [15, "Bowl", "Small", "Green", 30, "Oribe glaze/ cuts on the outside"], [16, "Diya Bowl x2", "Small", "Green", 15, ""], [17, "Tumbler", "Small", "Green", 25, ""], [18, "Trinket dish", "Medium", "Green", 35, "Tree of life"], [19, "Trinket dish", "Small", "Green", 25, "Paisley"], [20, "Trinket dish", "Small", "Green", 10, "Jagged rim"], [21, "Trinket dish", "Medium", "Green", 15, "Jagged rim"], [22, "Trinket dish", "Medium", "Green", 20, "Jagged rim"], [23, "Plate", "Medium", "Green", 30, "2 big paisley/ oval"], [24, "Plate", "Medium", "Green", 25, "2 small paisley"], [25, "Plate", "Medium", "Green", 30, "1 large paisley"], [26, "Bowl", "Medium", "White/ green", 40, "Round belly/ fluted"], [27, "Bowl", "Medium", "Orange", 25, ""], [28, "Pouring bowl", "Medium", "Orange", 25, ""], [29, "Trinket dish", "Medium", "Speckled white", 25, ""], [30, "Bowl", "Medium", "Speckled white", 25, ""], [31, "Bowl", "Medium", "Speckled white", 25, "Green rim"], [32, "Sectioned plate", "Medium", "Speckled white", 25, "4 sections/ colour palette"], [33, "Tumbler", "Medium", "White/ green", 25, "Green rim/ with flower pot"], [34, "Tumbler", "Medium", "White/ green", 25, "Green rim/ round belly"], [35, "Plate", "Medium", "Clear", 25, "2 small paisley in black"], [36, "Plate", "Medium", "Cream white", 30, "2 small leaves/ uneven rim"], [37, "Trinket dish x2", "Small", "Speckled cream", 20, ""], [38, "Trinket dish x2", "Small", "Speckled cream", 20, ""], [39, "Trinket dish", "Small", "Speckled cream", 25, "Tulips"], [40, "Colour Palette", "Small", "Cream white", 25, ""], [41, "Long platter", "Large", "Speckled cream", 40, ""], [42, "Long platter", "Large", "Speckled cream", 40, ""], [43, "Trinket dish", "Large", "Speckled cream", 40, "Wavy rim"], [44, "Trinket dish", "Medium", "Speckled cream", 40, "Wavy rim"], [45, "Trinket dish", "Medium", "Cream white", 30, "Spikey rim / paisley"], [46, "Sectioned plate", "Medium", "Cream white", 40, "Paisley / oval"], [47, "Plate", "Medium", "Cream white", 25, "Triangular/ dots"], [48, "Tumbler", "Small", "Speckled cream", 25, ""], [49, "Tumbler", "Medium", "Speckled cream", 30, ""], [50, "Plate", "Medium", "Ochre", 25, "Large Paisley"], [51, "Plate", "Medium", "Ochre", 25, "Oblong/ dots"], [52, "Plate", "Medium", "Mustard/ light cream", 25, "small leaves overall"], [53, "Bud Vase", "Small", "Ochre", 25, ""], [54, "Bud Vase", "Small", "Ochre", 25, ""], [55, "Bud Vase", "Small", "Ochre/ green", 25, ""], [56, "Bud Vase", "Small", "White/ ochre", 25, ""], [57, "Bud Vase", "Small", "Ochre/blue", 30, "Ochre with Oribe glaze"], [58, "Bud Vase", "Small", "Speckled Blue/white/black", 30, "narrow neck"], [59, "Bud Vase", "Small", "Clear/ blue", 20, "Blue Slip work"], [60, "Bud Vase", "Small", "Clear/ blue", 25, "Blue Slip work"], [61, "Bud Vase", "Small", "Clear/ blue", 25, "Blue Slip work/ small neck"], [62, "Bud Vase", "Medium", "Clear/ blue", 30, "Blue Slip work/ long neck"], [63, "Milk pourer", "Medium", "Cream/ ochre", 30, "Fluted two tone pourer"], [64, "Milk pourer", "Small", "Cream/ ochre", 15, "Fluted two tone pourer"], [65, "Pouring tumbler", "Medium", "Pink/ white", 20, ""], [66, "Bowl", "Small", "Pink/ white", 20, ""], [67, "Bowl", "Large", "White/ ochre", 40, "Flared mouth"], [68, "Bowl", "Large", "Ochre", 40, ""], [69, "Bowl", "Large", "Ochre/ cream", 30, ""], [70, "Pouring bowl", "Medium", "Ochre/ cream", 25, "Bowl with pouring lip"], [71, "Bowl", "Medium", "Ochre", 30, ""], [72, "Bowl", "Small", "Ochre/ white", 25, "Dip bowl"], [73, "Plate", "Medium", "Ochre/ green", 35, "Oval shape"], [74, "Trinket dish", "Medium", "Ochre", 25, "Spikey rim"], [75, "Trinket dish", "Medium", "Blue/white", 45, "Spikey rim"], [76, "Trinket dish", "Medium", "Speckled Blue/white/black", 30, "Spikey rim"], [77, "Trinket dish", "Small", "Speckled Blue/white/black", 25, "Paisley"], [78, "Bowl", "Medium", "Speckled Blue/white/black", 30, ""], [79, "Bowl", "Small", "Speckled Blue/white/black", 30, ""], [80, "Tumbler", "Small", "Speckled Blue/white/black", 30, "Dual tone"]];
 
 /* ---------- helpers ---------- */
 var $=function(s,e){return (e||document).querySelector(s)};
@@ -1205,24 +1319,21 @@ function drawPiece(p,opt){
   return {svg:svg,main:g.main};
 }
 
-/* ============ DATA ============ */
-var PIECES=DATA.map(function(r){var p={n:r[0],type:r[1],size:r[2],colour:r[3],price:r[4],desc:r[5]||''};p.cat=catOf(p.type);p.fam=famOf(p);return p});
-var prices=PIECES.map(function(p){return p.price});
-$('#fCount').textContent=PIECES.length;
-$('#fPrice').textContent='£'+Math.min.apply(null,prices);
-function etsyUrl(p){return ETSY+'?search_query='+encodeURIComponent(p.type)}
-
-/* ============ HERO ============ */
-var heroPick=PIECES.filter(function(p){return p.n===62})[0];
+/* ============ PRODUCTS + HERO ============
+   PIECES starts empty and is filled from the Etsy listings (see etsy.js). The drawing engine above is only a stand-in for
+   listings that have no photograph, and for the decorative illustrations on the Studio page. */
+var PIECES=[];
+var heroDefault={n:7,type:'Bowl',size:'Medium',colour:'speckled ochre / cream',desc:'',name:'Hand-built'};
 function renderHero(p,seed){
-  var out=drawPiece(p,{seed:seed,view:'18 22 164 164'});
-  $('#heroArt').innerHTML=out.svg;
-  $('#heroCap').textContent='No. '+pad(p.n)+' | '+p.type+' | '+p.colour;
+  var d=!p;p=p||heroDefault;
+  $('#heroArt').innerHTML=(!d&&p.img)?'<a href="'+esc(etsyUrl(p))+'" target="_blank" rel="noopener" aria-label="View '+esc(p.name)+' on Etsy" style="display:block;width:100%;height:100%"><img data-hero="1" referrerpolicy="no-referrer" src="'+esc(p.img)+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></a>':drawPiece(p,{seed:seed||p.n*97+13,view:'18 22 164 164'}).svg;
+  $('#heroCap').textContent=d?'Built by hand, made once':p.name+' | '+money(p.price);
+  renderHero.cur=d?null:p;
 }
-renderHero(heroPick,62*97+13);
+renderHero(null);
 var throwing=null;
 $('#throwBtn').addEventListener('click',function(){
-  var pool=PIECES.filter(function(p){return ['Bowls','Bud vases','Trinket dishes','Cups & pourers'].indexOf(p.cat)>-1&&p.size!=='Large'});
+  var pool=PIECES.filter(function(p){return p!==renderHero.cur});if(!pool.length)return;
   var p=pool[Math.floor(Math.random()*pool.length)],disc=$('#disc');
   disc.classList.add('throwing');clearTimeout(throwing);
   throwing=setTimeout(function(){renderHero(p,Math.floor(Math.random()*1e6));disc.classList.remove('throwing')},180);
@@ -1245,13 +1356,13 @@ var MARKS=[
 })();
 
 /* ============ COLLECTION, BASKET, PRODUCT, ROUTER ============ */
-var byN={};PIECES.forEach(function(p){byN[p.n]=p});
-var CATS=['All','Bowls','Diya bowls','Trinket dishes','Plates & palettes','Bud vases','Cups & pourers','Platters'];
+var byN={},CUR='£',CAT={state:'loading',at:0,sample:false};
+var CATS=['All'];   /* rebuilt from the Etsy listings every time the catalogue loads */
 var state={cat:'All',fam:null,sort:'studio',kept:false,shown:12};
-var keptSet={};try{JSON.parse(store.get('rg-kept')||'[]').forEach(function(n){keptSet[n]=1})}catch(e){}
+var keptSet={},pendingKept=[],pendingCart=[];try{pendingKept=JSON.parse(store.get('rg-kept')||'[]').map(Number)}catch(e){}
 function saveKept(){store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));if(typeof keepChanged==='function')keepChanged()}
 function keptCount(){return Object.keys(keptSet).length}
-var cart=[];try{cart=JSON.parse(store.get('rg-cart')||'[]').filter(function(n){return byN[n]})}catch(e){}
+var cart=[];try{pendingCart=JSON.parse(store.get('rg-cart')||'[]').map(Number)}catch(e){}   /* restored once the listings are known, so a slow feed never wipes a shortlist */
 function inCart(n){return cart.indexOf(n)>-1}
 function filtered(){
   var a=PIECES.filter(function(p){return (state.cat==='All'||p.cat===state.cat)&&(!state.fam||p.fam===state.fam)&&(!state.kept||keptSet[p.n])});
@@ -1268,20 +1379,27 @@ function drawChips(){
 }
 function drawSwatches(){
   var box=$('#swatches');$$('.sw',box).forEach(function(n){n.remove()});
-  FAMS.forEach(function(fm){var b=document.createElement('button');b.type='button';b.className='sw';b.style.setProperty('--c',fm[1]);b.title=fm[0];b.setAttribute('aria-label',fm[0]+' glaze');b.setAttribute('aria-pressed',state.fam===fm[0]);b.dataset.fam=fm[0];box.appendChild(b)});
+  FAMS.filter(function(fm){return PIECES.some(function(p){return p.fam===fm[0]})}).forEach(function(fm){var b=document.createElement('button');b.type='button';b.className='sw';b.style.setProperty('--c',fm[1]);b.title=fm[0];b.setAttribute('aria-label',fm[0]+' glaze');b.setAttribute('aria-pressed',state.fam===fm[0]);b.dataset.fam=fm[0];box.appendChild(b)});
 }
-function artOf(p,view){return PHOTOS[p.n]?'<img data-fb="'+p.n+'" loading="lazy" referrerpolicy="no-referrer" src="'+esc(PHOTOS[p.n])+'" alt="'+esc(p.type)+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">':drawPiece(p,{view:view||'14 20 172 172'}).svg}
-function addBtn(p,cls){if(p.sold)return '<span class="btn '+(cls||'btn-sm')+' sold" aria-disabled="true">Sold</span>';var on=inCart(p.n);return '<button class="btn '+(cls||'btn-sm')+(on?' in':'')+'" type="button" data-add="'+p.n+'">'+(on?'In basket':'Add to basket')+'</button>'}
+function artOf(p,view){return PHOTOS[p.n]?'<img data-fb="'+p.n+'" loading="lazy" referrerpolicy="no-referrer" src="'+esc(PHOTOS[p.n])+'" alt="'+esc(p.name||p.type)+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">':drawPiece(p,{view:view||'14 20 172 172'}).svg}
+function addBtn(p,cls){if(p.sold)return '<span class="btn '+(cls||'btn-sm')+' sold" aria-disabled="true">Sold</span>';var on=inCart(p.n);return '<button class="btn '+(cls||'btn-sm')+(on?' in':'')+'" type="button" data-add="'+p.n+'">'+(on?'In shortlist':'Save to shortlist')+'</button>'}
 function card(p,i){
   var tintc=parseGlaze(p.colour,p.desc).main,k=!!keptSet[p.n],href='#piece-'+p.n;
-  return '<li class="card'+(p.sold?' is-sold':'')+'" data-n="'+p.n+'" style="--c:'+(i|0)+'"><a class="art-link" href="'+href+'" aria-label="Open '+esc(p.type)+' number '+p.n+'"><div class="art pb'+(p.n*7%5)+'" style="--tint:'+tintc+'" role="img" aria-label="'+esc(p.colour+' '+p.type.toLowerCase())+'">'+artOf(p)+'</div></a>'+
-   '<div class="info glass"><div class="tagrow"><span class="no">No. '+pad(p.n)+'</span><button class="keep" type="button" data-keep="'+p.n+'" aria-pressed="'+k+'" aria-label="'+(k?'Remove':'Keep')+' number '+p.n+(k?' from':' on')+' my shelf">'+(k?'Kept':'Keep')+'</button></div>'+
-   '<h3><a href="'+href+'">'+esc(p.type)+'</a></h3><p class="meta">'+esc(p.colour)+' | '+esc(p.size)+'</p>'+(p.desc?'<p class="note">'+esc(p.desc)+'</p>':'')+
+  return '<li class="card'+(p.sold?' is-sold':'')+'" data-n="'+p.n+'" style="--c:'+(i|0)+'"><a class="art-link" href="'+href+'" aria-label="Open '+esc(p.name)+'"><div class="art pb'+(p.n%5)+'" style="--tint:'+tintc+'" role="img" aria-label="'+esc(p.name)+'">'+artOf(p)+'</div></a>'+
+   '<div class="info glass"><div class="tagrow"><span class="no">'+esc(p.cat)+'</span><button class="keep" type="button" data-keep="'+p.n+'" aria-pressed="'+k+'" aria-label="'+(k?'Remove':'Keep')+' '+esc(p.name)+(k?' from':' on')+' my shelf">'+(k?'Kept':'Keep')+'</button></div>'+
+   '<h3><a href="'+href+'">'+esc(p.name)+'</a></h3>'+(p.desc?'<p class="note">'+esc(p.desc)+'</p>':'')+'<a class="ext" href="'+esc(etsyUrl(p))+'" target="_blank" rel="noopener">View on Etsy \u2197</a>'+
    '<div class="buy"><span class="price">'+money(p.price)+'</span>'+addBtn(p)+'</div></div></li>';
+}
+function emptyGrid(){
+  if(CAT.state==='loading')return '<li class="empty">Loading the shop\u2026</li>';
+  if(CAT.state==='stale')return '<li class="empty">The shop details are being refreshed, so no listings are shown for the moment. <a href="'+ETSY+'" target="_blank" rel="noopener">See every piece on Etsy</a>.</li>';
+  if(CAT.state==='error')return '<li class="empty">The shop list could not be loaded just now. <a href="'+ETSY+'" target="_blank" rel="noopener">Browse every piece on Etsy</a> in the meantime.</li>';
+  if(!PIECES.length)return '<li class="empty">Nothing is listed on Etsy at the moment. New pieces appear here after each weekly update. <a href="'+ETSY+'" target="_blank" rel="noopener">Visit the Etsy shop</a>.</li>';
+  return '<li class="empty">'+(state.kept?'Nothing kept yet. Press Keep on any piece and it will wait here, on this device.':'No pieces match that mix. Try another glaze or kind.')+'</li>';
 }
 function drawGrid(){
   var list=filtered(),vis=list.slice(0,state.shown);
-  $('#grid').innerHTML=vis.length?vis.map(card).join(''):'<li class="empty">'+(state.kept?'Nothing kept yet. Press Keep on any piece and it will wait here, on this device.':'No pieces match that mix. Try another glaze or kind.')+'</li>';
+  $('#grid').innerHTML=vis.length?vis.map(card).join(''):emptyGrid();
   $('#count').textContent='Showing '+vis.length+' of '+list.length+' pieces';
   $('#moreBtn').hidden=list.length<=vis.length;
   drawChips();$$('.sw').forEach(function(b){b.setAttribute('aria-pressed',state.fam===b.dataset.fam)});
@@ -1291,10 +1409,10 @@ $('#catChips').addEventListener('click',function(e){var b=e.target.closest('.chi
 $('#swatches').addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;state.fam=state.fam===b.dataset.fam?null:b.dataset.fam;state.shown=12;drawGrid()});
 $('#sort').addEventListener('change',function(e){state.sort=e.target.value;state.shown=12;drawGrid()});
 $('#moreBtn').addEventListener('click',function(){state.shown+=12;drawGrid()});
-function applyFilter(fl){state.cat=fl.cat||'All';state.fam=fl.fam||null;state.kept=false;state.sort=fl.sort||'studio';$('#sort').value=state.sort;state.shown=12;drawGrid();go('collection')}
-drawSwatches();drawGrid();
+function applyFilter(fl){state.cat=CATS.indexOf(fl.cat)>-1?fl.cat:'All';state.fam=fl.fam||null;state.kept=false;state.sort=fl.sort||'studio';$('#sort').value=state.sort;state.shown=12;drawGrid();go('collection')}
+drawGrid();
 
-/* keep + add-to-basket, one delegated handler for every grid on every page */
+/* keep + add-to-shortlist, one delegated handler for every grid on every page */
 function toggleKeep(n,b){
   if(keptSet[n])delete keptSet[n];else keptSet[n]=1;saveKept();
   $$('[data-keep="'+n+'"]').forEach(function(x){var on=!!keptSet[n];x.setAttribute('aria-pressed',on);x.textContent=on?'Kept':'Keep'});
@@ -1307,21 +1425,22 @@ document.addEventListener('click',function(e){
     var src=a.closest('.card,.pd');addToCart(n,src&&src.querySelector('.art,.pd-main'))}
 });
 
-/* ---------- basket ---------- */
+/* ---------- shortlist ---------- */
 var cartEl=$('#cart'),scrim=$('#scrim'),lastFocus=null;
 function saveCart(){store.set('rg-cart',JSON.stringify(cart))}
-function money(n){n=Math.round(n*100)/100;return '£'+(n%1?n.toFixed(2):n)}
+function money(n){n=Math.round(n*100)/100;return CUR+(n%1?n.toFixed(2):n)}
 function syncCart(bump){
+  cart=cart.filter(function(id){return byN[id]});
   var n=cart.length,b=$('#cartBadge');b.textContent=n;b.classList.toggle('on',n>0);
   if(bump&&!reduced()){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
-  $('#cartBtn').setAttribute('aria-label','Basket, '+n+(n===1?' piece':' pieces'));
+  $('#cartBtn').setAttribute('aria-label','Shortlist, '+n+(n===1?' piece':' pieces'));
   $('#cartCount').textContent=n?n+(n===1?' piece':' pieces'):'';
   var list=$('#cartList');
   list.innerHTML=cart.map(function(id){var p=byN[id];
-    return '<li class="ci" data-n="'+id+'"><div class="ci-art">'+artOf(p)+'</div><div><h3>'+esc(p.type)+'</h3><p class="meta">No. '+pad(id)+' | '+esc(p.colour)+'</p><button class="rm" type="button" data-rm="'+id+'">Remove</button>'+(p.listingUrl?' <a class="rm" href="'+esc(p.listingUrl)+'" target="_blank" rel="noopener">Open listing</a>':'')+'</div><span class="price">'+money(p.price)+'</span></li>'}).join('');
+    return '<li class="ci" data-n="'+id+'"><div class="ci-art">'+artOf(p)+'</div><div><h3>'+esc(p.name)+'</h3><p class="meta">'+esc(p.cat)+'</p><button class="rm" type="button" data-rm="'+id+'">Remove</button>'+'<a class="btn btn-sm" href="'+esc(etsyUrl(p))+'" target="_blank" rel="noopener">Buy on Etsy</a></div><span class="price">'+money(p.price)+'</span></li>'}).join('');
   $('#cartEmpty').hidden=n>0;$('#cartFoot').hidden=n===0;
   renderTotals();
-  $$('[data-add]').forEach(function(x){var on=inCart(+x.dataset.add);x.classList.toggle('in',on);x.textContent=on?'In basket':'Add to basket'});
+  $$('[data-add]').forEach(function(x){var on=inCart(+x.dataset.add);x.classList.toggle('in',on);x.textContent=on?'In shortlist':'Save to shortlist'});
 }
 function openCart(){lastFocus=document.activeElement;cartEl.inert=false;cartEl.classList.add('on');scrim.classList.add('on');setTimeout(function(){$('#cartClose').focus()},50)}
 function closeCart(){cartEl.classList.remove('on');scrim.classList.remove('on');cartEl.inert=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
@@ -1333,9 +1452,9 @@ $('#cartList').addEventListener('click',function(e){var b=e.target.closest('[dat
   if(reduced()){done()}else{li.classList.add('out');setTimeout(done,260)}});
 $('#cartCheckout').href=ETSY;
 function addToCart(n,srcEl){
-  if(inCart(n))return;if(byN[n].sold){toast('That piece has sold on Etsy');return}cart.push(n);saveCart();fly(srcEl,n);
+  if(inCart(n)||!byN[n])return;if(byN[n].sold){toast('That piece has sold on Etsy');return}cart.push(n);saveCart();fly(srcEl,n);
   setTimeout(function(){syncCart(true)},reduced()?0:600);
-  toast('Added No. '+pad(n)+' to your basket','View basket',openCart);
+  toast('Saved to your shortlist','View shortlist',openCart);
 }
 function fly(src,n){
   if(!src||reduced())return;var r=src.getBoundingClientRect(),c=$('#cartBtn').getBoundingClientRect(),d=document.createElement('div');
@@ -1353,38 +1472,45 @@ function toast(msg,label,fn){
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cartEl.classList.contains('on'))closeCart()});
 
-/* ---------- product page (placeholder content) ---------- */
+/* ---------- product page: everything here comes from the Etsy listing ---------- */
 var VIEWS=[['14 20 172 172','Front'],['44 34 112 112','Rim'],['44 90 112 112','Foot']];
+function viewList(p){return p.imgs&&p.imgs.length?p.imgs.map(function(u,j){return [u,'Photo '+(j+1)]}):VIEWS}
+function viewArt(p,j){var v=viewList(p)[j]||viewList(p)[0];return p.imgs&&p.imgs.length?'<img data-hero="0" loading="lazy" referrerpolicy="no-referrer" src="'+esc(v[0])+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">':artOf(p,v[0])}
+function paras(t){return String(t||'').split(/\n+/).map(function(x){return x.trim()}).filter(Boolean).slice(0,14).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')}
 function renderProduct(n){
-  var p=byN[n];if(!p){go('collection');return false}
-  var i=PIECES.indexOf(p),prev=PIECES[(i+PIECES.length-1)%PIECES.length],next=PIECES[(i+1)%PIECES.length],tintc=parseGlaze(p.colour,p.desc).main;
-  var rel=PIECES.filter(function(q){return q.cat===p.cat&&q.n!==p.n}).sort(function(a,b){return Math.abs(a.n-p.n)-Math.abs(b.n-p.n)}).slice(0,4);
+  var p=byN[n];
+  if(!p){
+    if(CAT.state==='loading'){$('#pdBox').innerHTML='<p class="fine" style="padding:6rem 0">Loading this piece\u2026</p>';curP=null;return true}
+    toast('That piece is no longer listed on Etsy');go('collection');return false}
+  var i=PIECES.indexOf(p),prev=PIECES[(i+PIECES.length-1)%PIECES.length],next=PIECES[(i+1)%PIECES.length],tintc=parseGlaze(p.colour,p.desc).main,V=viewList(p);
+  var rel=PIECES.filter(function(q){return q.cat===p.cat&&q.n!==p.n}).slice(0,4);
   var k=!!keptSet[p.n];
   $('#pdBox').innerHTML=
-   '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#collection">Collection</a><span>/</span><span>No. '+pad(p.n)+'</span></nav>'+
-   '<div class="pd" style="--tint:'+tintc+'"><div class="pd-gal"><div class="pd-main" id="pdMain" role="img" aria-label="'+esc(p.colour+' '+p.type.toLowerCase())+'">'+artOf(p,VIEWS[0][0])+'</div>'+
-   '<div class="thumbs" role="group" aria-label="Views">'+VIEWS.map(function(v,j){return '<button class="thumb" type="button" data-view="'+j+'" aria-pressed="'+(j===0)+'" aria-label="'+v[1]+' view">'+artOf(p,v[0])+'</button>'}).join('')+'</div>'+
-   '<p class="fine">'+(PHOTOS[p.n]?'Photograph from the Etsy listing.':'Photographs are placeholders. Each piece will be shot in natural light, with front, rim and base views.')+'</p></div>'+
-   '<div class="pd-info glass"><div class="pd-row"><span class="no">No. '+pad(p.n)+'</span><span class="label">'+esc(p.cat)+'</span></div>'+
-   '<h1>'+esc(p.type)+'</h1><p class="meta" style="font-size:.9rem">'+esc(p.colour)+' | '+esc(p.size)+'</p><p class="pd-price">'+money(p.price)+'</p>'+availLine(p)+
-   (p.desc?'<p class="note">Studio note: '+esc(p.desc)+'.</p>':'')+
-   '<p>One of a kind. Hand-built, so the glaze, rim and weight differ from any other piece, and once it goes there is no second batch.</p>'+
+   '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#collection">Collection</a><span>/</span><span>'+esc(p.name)+'</span></nav>'+
+   '<div class="pd" style="--tint:'+tintc+'"><div class="pd-gal"><div class="pd-main" id="pdMain" role="img" aria-label="'+esc(p.name)+'">'+viewArt(p,0)+'</div>'+
+   (V.length>1?'<div class="thumbs" role="group" aria-label="Views">'+V.map(function(v,j){return '<button class="thumb" type="button" data-view="'+j+'" aria-pressed="'+(j===0)+'" aria-label="'+v[1]+'">'+(p.imgs&&p.imgs.length?'<img loading="lazy" referrerpolicy="no-referrer" src="'+esc(v[0])+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">':artOf(p,v[0]))+'</button>'}).join('')+'</div>':'')+
+   '<p class="fine">'+(p.imgs&&p.imgs.length?'Photographs from <a href="'+esc(etsyUrl(p))+'" target="_blank" rel="noopener">the Etsy listing</a>.':'A drawing stands in until the listing has a photograph.')+'</p></div>'+
+   '<div class="pd-info glass"><div class="pd-row"><span class="label">'+esc(p.cat)+'</span></div>'+
+   '<h1>'+esc(p.title)+'</h1><p class="pd-price">'+money(p.price)+'</p>'+availLine(p)+
+   (p.full?'<div class="pd-desc">'+paras(p.full)+'</div>':'')+
+   '<p>One of a kind. Hand-built, so the glaze, rim and weight differ from any other piece.</p>'+
    '<div class="pd-btns">'+addBtn(p,'')+'<a class="btn btn-ghost" href="'+esc(etsyUrl(p))+'" target="_blank" rel="noopener">View on Etsy<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></div>'+
    '<button class="keep" type="button" data-keep="'+p.n+'" aria-pressed="'+k+'" style="align-self:flex-start">'+(k?'Kept':'Keep')+'</button>'+
-   '<dl class="specs"><dt>Kind</dt><dd>'+esc(p.type)+'</dd><dt>Glaze</dt><dd>'+esc(p.colour)+'</dd><dt>Size</dt><dd>'+esc(p.size)+'</dd><dt>Measurements</dt><dd>Added with the photographs</dd><dt>Made</dt><dd>Hand-built and kiln fired</dd></dl>'+
+   '<dl class="specs"><dt>Kind</dt><dd>'+esc(p.cat)+'</dd>'+(p.fam?'<dt>Glaze</dt><dd>'+esc(p.fam)+'</dd>':'')+'<dt>Made</dt><dd>Hand-built and kiln fired</dd><dt>Sold by</dt><dd>Pottery by RG, on Etsy</dd></dl>'+
    '<div class="acc"><details><summary>Care</summary><p>Wash by hand in warm water with a soft sponge, and bring the piece to room temperature before hot food or drink.</p></details>'+
    '<details><summary>Postage</summary><p>Posted with Royal Mail, wrapped in paper and boxed with corn-starch packing peanuts. Postage options and prices show at Etsy checkout.</p></details>'+
-   '<details><summary>Returns</summary><p>Placeholder. Returns follow the policy on the Etsy shop.</p></details></div><button class="assist-link" type="button" data-assist="piece:'+p.n+'">Ask the assistant about this piece</button></div></div>'+
-   '<div class="pd-nav"><a class="btn btn-ghost btn-sm" href="#piece-'+prev.n+'">← No. '+pad(prev.n)+'</a><a class="btn btn-ghost btn-sm" href="#piece-'+next.n+'">No. '+pad(next.n)+' →</a></div>'+
+   '<details><summary>Returns</summary><p>Returns follow the policy shown on the Etsy listing.</p></details></div><button class="assist-link" type="button" data-assist="piece:'+p.n+'">Ask the assistant about this piece</button></div></div>'+
+   (PIECES.length>1?'<div class="pd-nav"><a class="btn btn-ghost btn-sm" href="#piece-'+prev.n+'">\u2190 '+esc(shortName(prev.name,22))+'</a><a class="btn btn-ghost btn-sm" href="#piece-'+next.n+'">'+esc(shortName(next.name,22))+' \u2192</a></div>':'')+
    (rel.length?'<div class="related"><div class="sec-head"><div class="l"><p class="eyebrow">Same family</p><h2>More '+esc(p.cat.toLowerCase())+'</h2></div></div><ul class="grid" id="relGrid">'+rel.map(card).join('')+'</ul></div>':'');
   curP=p;return true;
 }
 var curP=null;
 $('#pdBox').addEventListener('click',function(e){var t=e.target.closest('[data-view]');if(!t||!curP)return;
-  $$('.thumb').forEach(function(x){x.setAttribute('aria-pressed',x===t)});$('#pdMain').innerHTML=artOf(curP,VIEWS[+t.dataset.view][0])});
+  $$('.thumb').forEach(function(x){x.setAttribute('aria-pressed',x===t)});$('#pdMain').innerHTML=viewArt(curP,+t.dataset.view)});
 
 /* ---------- home shelf ---------- */
-$('#homeGrid').innerHTML=[62,18,41,10].map(function(n,i){return card(byN[n],i)}).join('');
+function drawHome(){var g=$('#homeGrid');g.innerHTML=PIECES.length?PIECES.slice(0,4).map(card).join(''):emptyGrid();var sh=$('.home-shelf');if(sh)sh.hidden=CAT.state==='ready'&&!PIECES.length}
+drawHome();
 
 /* ============ STUDIO / PROCESS ============ */
 var STAGES=[
@@ -1470,12 +1596,14 @@ var IG_URL='https://www.instagram.com/pottery_by_rg/',PIN_URL='https://www.pinte
    igPosts: paste Instagram post URLs (the three or six newest). Pinterest's profile widget needs no list. Untested here. */
 var SOCIAL={live:false,igPosts:[]};
 /* REVIEWS: paste real Etsy reviews here and the placeholders disappear. Example:
-   {name:'Customer name',rating:5,date:'Oct 2026',item:'Bud vase',text:'Their words, exactly as written on Etsy.'} */
+   {name:'Etsy customer',rating:5,date:'Oct 2026',item:'Bud vase',text:'Their words, exactly as written on Etsy.'}
+   Etsy's API terms forbid storing personal information about Etsy members without their permission. So leave the name as
+   'Etsy customer' (or use one only if the buyer has agreed), and never add anything else that identifies them. */
 var REVIEWS=[];
 function stars(r){var h='';for(var i=1;i<=5;i++){var f=Math.max(0,Math.min(1,r-(i-1)));h+='<span class="star" style="--f:'+f+'"></span>'}
   return '<span class="stars" role="img" aria-label="'+r+' out of 5 stars">'+h+'</span>'}
 (function(){
-  var pick=[10,18,33,41,57,70].map(function(n){return byN[n]});
+  var pick=[['Bowl','speckled ochre / cream'],['Bud Vase','green'],['Trinket dish','brick red'],['Plate','blue'],['Pouring tumbler','speckled cream'],['Diya','pink']].map(function(a,i){return {n:700+i,type:a[0],name:a[0],size:'Medium',colour:a[1],desc:''}});
   var ig=$('#igGrid'),pin=$('#pinGrid'),ars=['3/4','1/1','4/5','2/3','1/1','3/4'];
   ig.innerHTML=pick.map(function(p){return '<a class="tile" style="--tint:'+parseGlaze(p.colour,p.desc).main+'" href="'+IG_URL+'" target="_blank" rel="noopener" aria-label="Open Instagram, placeholder post">'+artOf(p)+'<span>View on Instagram</span></a>'}).join('');
   pin.innerHTML=pick.slice().reverse().map(function(p,i){return '<a class="pin" style="--tint:'+parseGlaze(p.colour,p.desc).main+';--ar:'+ars[i]+'" href="'+PIN_URL+'" target="_blank" rel="noopener" aria-label="Open Pinterest, placeholder pin">'+artOf(p)+'<b>Save</b></a>'}).join('');
@@ -1524,15 +1652,15 @@ var QUICK=['How does postage work?','How do I look after a piece?','When is the 
 function say(t,who){var d=document.createElement('div');d.className='msg '+who;d.textContent=t;asMsgs.appendChild(d);asMsgs.scrollTop=asMsgs.scrollHeight;return d}
 function localReply(q){
   var t=q.toLowerCase(),m=t.match(/^piece:(\d+)$|no\.?\s*(\d+)/),n=m&&(m[1]||m[2]);
-  if(n&&byN[+n]){var p=byN[+n];return 'No. '+n+' is a '+p.colour+' '+p.type.toLowerCase()+', '+p.size.toLowerCase()+', priced at £'+p.price+(p.desc?'. Studio note: '+p.desc+'.':'.')+' It is one of a kind, so there is only this one.'}
+  if(n&&byN[+n]){var p=byN[+n];return p.title+' is listed at '+money(p.price)+(p.desc?'. '+p.desc:'.')+' It is one of a kind, so there is only this one. The full details and photographs are on its Etsy listing.'}
   if(/post|ship|deliver|royal|mail|pack/.test(t))return 'Orders are posted with Royal Mail. Pieces are wrapped in paper, boxed and cushioned with corn-starch packing peanuts. Postage options and prices appear at Etsy checkout, before you pay.';
   if(/care|wash|dishwash|microwave|clean|food|safe|oven/.test(t))return 'Wash by hand in warm water with a soft sponge, and bring a piece to room temperature before hot food or drink. For food and microwave use, check the notes on that piece\'s Etsy listing.';
   if(/drop|sale|christmas|diwali|valentine|mother|father|lunar|new year|black friday|thanksgiving|boxing|patrick|release|batch/.test(t))return ($('#nextDrop').textContent||'Drop dates are on the Drops page.')+' Pieces are listed in short windows, so the Drops page shows what is coming.';
-  if(/account|sign ?(in|up)|log ?in|password|promo|discount|code|coupon|saved|preference/.test(t)&&!/qr/.test(t))return 'Create an account on the Account page to save your preferences and collect studio codes such as WELCOME10. You can sign in with email, a passkey, or (once the site is connected to its account service) Google or Apple. Emails are off unless you switch them on, and you pick exactly which kinds you want. Codes change the total in your basket here, and checkout is still on Etsy.';
+  if(/account|sign ?(in|up)|log ?in|password|promo|discount|code|coupon|saved|preference/.test(t)&&!/qr/.test(t))return 'Create an account on the Account page to save your preferences and collect studio codes such as WELCOME10. You can sign in with email, a passkey, or (once the site is connected to its account service) Google or Apple. Emails are off unless you switch them on, and you pick exactly which kinds you want. Codes are copied from here and entered on Etsy, which handles every purchase.';
   if(/custom|commission|bespoke|request|personal/.test(t))return 'The studio can tell you whether a custom idea is possible. Write to '+EMAIL+' with what you have in mind.';
   if(/return|refund|damage|broke|crack|chip|arriv/.test(t))return 'Returns follow the policy on the Etsy shop. If something arrives damaged, write to the studio at '+EMAIL+' and it will be looked at.';
-  if(/price|cost|how much|cheap|expens/.test(t))return 'Pieces run from £'+Math.min.apply(null,prices)+' to £'+Math.max.apply(null,prices)+'. Each piece shows its own price in the collection.';
-  if(/buy|order|checkout|pay|basket|cart/.test(t))return 'Purchases are made on Etsy, where the studio sells. The basket here is a shortlist while you decide, and "Continue on Etsy" takes you to the shop.';
+  if(/price|cost|how much|cheap|expens/.test(t))return (PIECES.length?'Right now pieces run from '+money(Math.min.apply(null,PIECES.map(function(p){return p.price})))+' to '+money(Math.max.apply(null,PIECES.map(function(p){return p.price})))+'. Each piece shows its own price, and the Etsy listing has the final word.':'Prices come from the Etsy listings, so they appear here once the shop list has loaded. The Etsy listing always has the final word.');
+  if(/buy|order|checkout|pay|basket|cart/.test(t))return 'Purchases are made on Etsy, where the studio sells. The shortlist here is just a list while you decide, and "Buy on Etsy" opens the listing for that piece, where you check out.';
   if(/market|qr|stall|in person/.test(t))return 'At live markets there is a QR code that opens the Etsy shop. You can also find it in the footer under Market mode.';
   if(/who|maker|rg|team|about/.test(t))return 'Pottery by RG is a one-person studio. Radhika Goyal Bhuchar builds each piece by hand, with Kabir Bhuchar and Amit Bhuchar as consultants. The Team page has more.';
   if(/hello|hi\b|hey|thanks|thank/.test(t))return 'Hello. Ask me about postage, care, drops, prices or a particular piece.';
@@ -1553,7 +1681,7 @@ function openAssist(topic){
   if(!asMsgs.children.length){say('Hello, I am the Pottery by RG store assistant. Ask me about postage, care, drops, prices or any piece.','bot')}
   setTimeout(function(){asIn.focus()},60);
   if(topic){var map={account:'How do accounts work?',care:'How do I look after a piece?',shipping:'How does postage work?',drops:'When is the next drop?'};
-    var m=topic.match(/^piece:(\d+)$/);ask(m?topic:(map[topic]||topic),m?'Tell me about No. '+m[1]:null)}
+    var m=topic.match(/^piece:(\d+)$/);ask(m?topic:(map[topic]||topic),m&&byN[+m[1]]?'Tell me about '+byN[+m[1]].name:null)}
 }
 function closeAssist(){asEl.classList.remove('on');asEl.inert=true;if(asFocus&&asFocus.focus)asFocus.focus()}
 asEl.inert=true;
@@ -1565,81 +1693,105 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-assi
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&asEl.classList.contains('on'))closeAssist()});
 
 
-/* ============ ETSY DATA LAYER ============
-   The site never talks to Etsy's API directly (that would expose the key). Instead:
-   GitHub Action (every 4h) -> calls Etsy Open API v3 with a secret key -> writes data/listings.json
-   -> this code reads that file and merges it into the pieces. 'api' mode reads the same shape from your own proxy.
-   Normalised listing shape: {id,title,url,price,currency,qty,state,img,imgs[],skus[],tags[],updated}
-   File shape: {generatedAt:ISO, shop:{name,url,id}, listings:[...]} */
-var LIVE={on:false,stale:false,at:0,byN:{},extra:[],tried:false,fail:false};
-function etsyUrl(p){return p.listingUrl||ETSY+'?search_query='+encodeURIComponent(p.type)}
-function ago(ms){var m=Math.max(1,Math.round(ms/6e4));return m<60?m+(m===1?' minute':' minutes'):Math.round(m/60)+(Math.round(m/60)===1?' hour':' hours')}
-function availLine(p){
-  if(!LIVE.on||LIVE.stale)return '';
-  var l=LIVE.byN[p.n];
-  if(!l)return CONFIG.etsy.unmatched==='sold'?'':'';
-  return p.sold?'<p class="avail out">Sold on Etsy</p>':'<p class="avail">'+(l.qty===1?'One available on Etsy':l.qty+' available on Etsy')+'</p>';
+/* ============ ETSY CATALOGUE: the shop is the only source of products ============
+   GitHub Action (weekly) -> Etsy Open API v3, key kept in GitHub Secrets -> data/listings.json -> this code.
+   Every active listing becomes a piece: Etsy's title, photos, price, description and link are used as they are.
+   Kind and glaze are worked out from the title and tags, so nothing has to be entered by hand.
+   Feed shape: {generatedAt:ISO, shop:{name,url,id}, listings:[{id,title,url,price,currency,qty,state,description,img,imgs[],tags[],updated}]}
+   There is no built-in inventory. With no listings the page says so, it never invents pieces. */
+var SAMPLE_FEED=null;   /* only the Artifact preview carries sample listings; the deployable site has null here */
+var KIND_RULES=[[/diya|tea ?light|candle/,'Diya bowls'],[/trinket|ring dish|jewel|soap dish|incense/,'Trinket dishes'],[/vase|stem/,'Bud vases'],[/tumbler|pourer|jug|creamer|mug|\bcup|espresso/,'Cups & pourers'],[/platter|tray|olive|serving/,'Platters'],[/plate|palette|saucer|sectioned|\bdip/,'Plates & palettes'],[/bowl|dish/,'Bowls']];
+var COLOUR_RULES=[['brick red',/\b(brick|terracotta|rust|red)\b/],['orange',/\b(orange|burnt)\b/],['ochre',/\b(ochre|mustard|yellow|honey)\b/],['green',/\b(green|sage|olive|moss|nori)\b/],['blue',/\b(blue|teal|turquoise|indigo|navy)\b/],['pink',/\b(pink|blush|rose)\b/],['cream',/\b(cream|ivory|oat|natural)\b/],['white',/\b(white|off-white)\b/],['brown',/\b(brown|chocolate|tan)\b/],['black',/\b(black|charcoal)\b/]];
+function unent(t){return String(t==null?'':t).replace(/&#0?39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')}
+function shortName(t,max){max=max||64;t=String(t||'').replace(/\s+/g,' ').trim();var i=t.search(/\s[|–—-]\s|[,;]/),s=i>12?t.slice(0,i):t;
+  if(s.length>max){s=s.slice(0,max);var k=s.lastIndexOf(' ');s=s.slice(0,k>max*.5?k:max)+'…'}return s}
+function kindFor(text){for(var i=0;i<KIND_RULES.length;i++)if(KIND_RULES[i][1]&&KIND_RULES[i][0].test(text))return KIND_RULES[i][1];return 'More pieces'}
+function colourFor(sources){
+  for(var s=0;s<sources.length;s++){
+    var t=sources[s].toLowerCase(),hits=[];
+    COLOUR_RULES.forEach(function(r){var m=r[1].exec(t);if(m)hits.push([m.index,r[0]])});
+    if(hits.length){hits.sort(function(a,b){return a[0]-b[0]});
+      var names=hits.slice(0,2).map(function(h){return h[1]});
+      return (/speckl|fleck/.test(t)?'speckled ':'')+names.join(' / ')}
+  }
+  return '';
 }
-function pieceNo(l){
-  var m=CONFIG.etsy.map||{};for(var k in m){if(+m[k]===+l.id&&byN[k])return +k}
-  var i,x;
-  for(i=0;i<(l.skus||[]).length;i++){x=/^rg[-_ ]?0*(\d{1,3})$/i.exec(l.skus[i]);if(x&&byN[+x[1]])return +x[1]}
-  for(i=0;i<(l.tags||[]).length;i++){x=/^rg[-_ ]?0*(\d{1,3})$/i.exec(l.tags[i]);if(x&&byN[+x[1]])return +x[1]}
-  x=/\bno\.?\s*0*(\d{1,3})\b/i.exec(l.title||'');if(x&&byN[+x[1]])return +x[1];
-  return 0;
+function blurb(t){t=unent(t).replace(/\s+/g,' ').trim();if(!t)return '';var m=/^(.{40,170}?[.!?])(\s|$)/.exec(t);var s=m?m[1]:t.slice(0,150);return s.length<t.length&&!m?s.replace(/\s+\S*$/,'')+'…':s}
+function listingOk(l){return l&&l.id&&/^https:\/\/(www\.)?etsy\.com\//.test(l.url||'')&&(l.state==null||l.state==='active')}
+function toPiece(l){
+  var title=unent(l.title)||'Untitled piece',tags=(l.tags||[]).map(unent),full=unent(l.description),
+      key=(title+' '+tags.join(' ')).toLowerCase(),colour=colourFor([title,tags.join(' '),full.slice(0,300)]);
+  var imgs=(l.imgs&&l.imgs.length?l.imgs:(l.img?[l.img]:[])).filter(function(u){return /^https:\/\//.test(u)});
+  var p={n:+l.id,title:title,name:shortName(title),type:title,size:'Medium',price:+l.price||0,cur:l.currency||'GBP',qty:l.qty==null?1:+l.qty,
+    cat:kindFor(key),colour:colour||'clear',desc:blurb(full),full:full,img:imgs[0]||'',imgs:imgs,listingUrl:l.url,tags:tags};
+  p.fam=colour?famOf(p):'';p.sold=p.qty<=0;
+  return p;
 }
-function applyLive(feed){
-  var now=Date.now(),gen=Date.parse(feed.generatedAt)||0,fresh=gen&&(now-gen)<=CONFIG.etsy.maxAgeHours*36e5;
-  LIVE.on=true;LIVE.stale=!fresh;LIVE.at=gen;LIVE.byN={};LIVE.extra=[];
-  PIECES.forEach(function(p){delete p.listingUrl;delete p.sold;if(p._price0==null)p._price0=p.price;p.price=p._price0;delete PHOTOS[p.n]});
-  (feed.listings||[]).forEach(function(l){
-    var n=pieceNo(l);
-    if(!n){if(l.state==='active'&&l.qty>0)LIVE.extra.push(l);return}
-    var p=byN[n];LIVE.byN[n]=l;
-    if(/^https:\/\/(www\.)?etsy\.com\//.test(l.url||''))p.listingUrl=l.url;       /* links are stable, always safe to use */
-    if(fresh){
-      if(l.price>0)p.price=l.price;
-      p.sold=!(l.state==='active'&&l.qty>0);
-      if(CONFIG.etsy.useImages&&l.img&&/^https:\/\//.test(l.img))PHOTOS[n]=l.img;
-    }
-  });
-  if(fresh&&CONFIG.etsy.unmatched==='sold')PIECES.forEach(function(p){if(!LIVE.byN[p.n])p.sold=true});
-  refreshLive();
+function availLine(p){if(CAT.state!=='ready')return '';return p.sold?'<p class="avail out">Sold on Etsy</p>':'<p class="avail">'+(p.qty===1?'One available on Etsy':p.qty+' available on Etsy')+'</p>'}
+function etsyUrl(p){return p&&p.listingUrl?p.listingUrl:ETSY}
+function fmtTime(ms){try{return new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+function fmtDate(ms){try{return new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
+
+/* Etsy API terms: listing details must never be shown more than 6 hours older than on Etsy. A list past that age is not shown at all. */
+function tooOld(at){return !at||Date.now()-at>CONFIG.etsy.maxAgeHours*36e5}
+function setCatalogue(feed,sample){
+  var stale=!sample&&tooOld(Date.parse(feed&&feed.generatedAt));
+  var ls=stale?[]:((feed&&feed.listings)||[]).filter(listingOk).map(toPiece),seen={};
+  PIECES.length=0;byN={};
+  ls.forEach(function(p){if(seen[p.n])return;seen[p.n]=1;PIECES.push(p);byN[p.n]=p});
+  var c=ls[0]&&ls[0].cur;CUR=c==='USD'?'$':c==='EUR'?'€':(!c||c==='GBP')?'£':c+' ';
+  CAT.state=stale?'stale':PIECES.length?'ready':'empty';CAT.sample=!!sample;CAT.at=sample?Date.now():(Date.parse(feed&&feed.generatedAt)||0);
+  var cnt={};PIECES.forEach(function(p){cnt[p.cat]=(cnt[p.cat]||0)+1});
+  CATS=['All'].concat(Object.keys(cnt).sort(function(a,b){return (a==='More pieces')-(b==='More pieces')||cnt[b]-cnt[a]||(a<b?-1:1)}));
+  if(CATS.indexOf(state.cat)<0)state.cat='All';
+  if(state.fam&&!PIECES.some(function(p){return p.fam===state.fam}))state.fam=null;
+  /* restore what this visitor kept and put in the basket, dropping pieces that have since left the shop */
+  var lost=0;
+  pendingCart.concat(cart).forEach(function(id){if(byN[id]&&cart.indexOf(id)<0&&!byN[id].sold)cart.push(id);else if(!byN[id])lost++});
+  cart=cart.filter(function(id){return byN[id]&&!byN[id].sold});
+  pendingKept.forEach(function(id){if(byN[id])keptSet[id]=1});
+  pendingCart=[];pendingKept=[];saveCart();store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));
+  if(lost&&!sample)setTimeout(function(){toast(lost===1?'A piece in your basket has left the shop':lost+' pieces in your basket have left the shop')},900);
+  renderCatalogue();
 }
-function refreshLive(){
-  var note=$('#liveNote'),box=$('#liveExtra'),attr=$('#etsyAttr');
+function catalogueFailed(){
+  if(PIECES.length&&!CAT.sample&&tooOld(CAT.at)){PIECES.length=0;byN={};CAT.state='stale'}
+  else CAT.state=PIECES.length?'ready':(CAT.state==='stale'?'stale':'error');
+  renderCatalogue()}
+function renderCatalogue(){
+  var note=$('#liveNote'),attr=$('#etsyAttr'),ready=CAT.state==='ready';
+  $('#fCount').textContent=PIECES.length||'–';
+  $('#fPrice').textContent=PIECES.length?money(Math.min.apply(null,PIECES.map(function(p){return p.price}))):'–';
   if(note){
-    if(!note.dataset.base)note.dataset.base=note.textContent;
-    note.textContent=!LIVE.on?note.dataset.base
-      :LIVE.stale?'Showing the studio inventory. The Etsy details are more than '+CONFIG.etsy.maxAgeHours+' hours old, so please check the listing for the current price and stock.'
-      :'Live from the Etsy shop. Prices and availability updated '+ago(Date.now()-LIVE.at)+' ago. Checkout happens on Etsy.';
+        note.textContent=CAT.state==='loading'?'Loading the shop…'
+      :CAT.state==='stale'?'The shop details are being refreshed, so no listings are shown for the moment. Every piece is on Etsy.'
+      :CAT.state==='error'?'The shop list could not be loaded just now, so nothing is shown here. Every piece is on Etsy.'
+      :CAT.sample?'Preview sample. These stand-in listings are replaced by your real Etsy shop once the first sync has run.'
+      :CAT.state==='empty'?'Straight from the Etsy shop. Nothing is listed there at the moment.'
+      :'Straight from the Etsy shop, as of '+fmtTime(CAT.at)+'. Prices and stock are confirmed on Etsy.';
   }
-  if(attr)attr.hidden=!LIVE.on;
-  if(box){
-    var xs=(LIVE.on&&!LIVE.stale)?LIVE.extra.slice(0,12):[];
-    box.hidden=!xs.length;
-    $('#liveGrid').innerHTML=xs.map(function(l,i){
-      return '<li class="card xcard" style="--c:'+i+'">'+(l.img?'<a class="art-link" href="'+esc(l.url)+'" target="_blank" rel="noopener" aria-label="Open '+esc(l.title)+' on Etsy"><div class="art pb'+(i%5)+'"><img data-xfb="1" loading="lazy" referrerpolicy="no-referrer" src="'+esc(l.img)+'" alt="'+esc(l.title)+'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div></a>':'')+
-        '<div class="info glass"><h3><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.title)+'</a></h3><div class="buy"><span class="price">'+money(l.price)+'</span><a class="btn btn-sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">View on Etsy</a></div></div></li>'}).join('');
-  }
-  drawGrid();syncCart(false);
-  var g=$('#homeGrid');if(g)g.innerHTML=[62,18,41,10].map(function(n,i){return card(byN[n],i)}).join('');
-  var m=/^#piece-(\d+)$/.exec(location.hash);if(m&&byN[+m[1]])renderProduct(+m[1]);
+  drawSwatches();drawGrid();drawHome();syncCart(false);
+  var tb=$('#throwBtn');if(tb)tb.hidden=PIECES.length<2;
+  renderHero(PIECES.filter(function(p){return p.img})[0]||PIECES[0]);
+  var m=/^#piece-(\d+)$/.exec(location.hash);if(m&&document.body.dataset.page==='product'&&!renderProduct(+m[1]))return;
 }
-/* a broken photo link falls back to the drawing instead of leaving a hole */
+/* a broken photo falls back to the drawing instead of leaving a hole */
 document.addEventListener('error',function(e){
   var t=e.target;if(!t||t.tagName!=='IMG')return;
   if(t.dataset.fb){var n=+t.dataset.fb;delete PHOTOS[n];var h=document.createElement('div');h.innerHTML=drawPiece(byN[n],{view:'14 20 172 172'}).svg;if(h.firstChild)t.replaceWith(h.firstChild)}
-  else if(t.dataset.xfb)t.remove();
+  else if(t.dataset.hero==='1')renderHero(null);
+  else if(t.dataset.hero==='0'&&curP){var b=t.parentNode;b.innerHTML=artOf(curP,VIEWS[0][0])}
 },true);
 function loadEtsy(){
-  var C=CONFIG.etsy;if(C.mode==='static'){refreshLive();return}
-  var url=C.mode==='api'?C.proxyUrl:C.feedUrl;if(!url){refreshLive();return}
-  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},7000);
-  fetch(url,{cache:'no-cache',signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(f){clearTimeout(t);LIVE.fail=false;applyLive(f)}).catch(function(){clearTimeout(t);LIVE.fail=true;refreshLive()});
+  var C=CONFIG.etsy;
+  if(C.mode==='sample'||(SAMPLE_FEED&&C.mode==='sample')){setCatalogue(SAMPLE_FEED,true);return}
+  var url=C.mode==='api'?C.proxyUrl:C.feedUrl;if(!url){catalogueFailed();return}
+  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},9000);
+  fetch(url,{cache:'no-cache',signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(f){clearTimeout(t);setCatalogue(f,false)}).catch(function(){clearTimeout(t);catalogueFailed()});
 }
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&LIVE.on&&Date.now()-LIVE.at>3e5)loadEtsy()});
-loadEtsy();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&CAT.state!=='loading'&&!CAT.sample&&Date.now()-(loadEtsy.last||0)>6e5){loadEtsy.last=Date.now();loadEtsy()}});
+loadEtsy.last=Date.now();loadEtsy();
+setInterval(function(){if(!document.hidden&&!CAT.sample&&CAT.state!=='loading'){loadEtsy.last=Date.now();loadEtsy()}},18e5);
 
 /* ============ ACCOUNTS ============
    One interface, two back ends. The page only ever talks to `Auth`.
@@ -1651,7 +1803,7 @@ var GOALS=['Something for myself','A gift for someone','For my home','Building a
 var BUDGETS=[['u25','Under £25',25],['u50','Up to £50',50],['u100','Up to £100',100],['any','No limit',1e9]];
 var SEASONS=['Lunar New Year','Mother’s Day','Diwali'];
 var TOPICS=[['drops','New one-of-a-kind drops','When a fresh batch goes live on Etsy.'],['restock','Restock alerts','When a style you looked at comes back.'],['seasonal','Seasonal collection previews','A first look before each seasonal drop.'],['journal','Studio journal updates','Occasional notes from the studio. No more than monthly.']];
-var KINDN=CATS.slice(1),FAMN=FAMS.map(function(f){return f[0]});
+var KINDN=['Bowls','Diya bowls','Trinket dishes','Plates & palettes','Bud vases','Cups & pourers','Platters'],FAMN=FAMS.map(function(f){return f[0]});
 var acct={tab:'up',view:'main',ptab:'home',confirmDel:false,draft:null,pending:'',skipQ:false,busy:false,ready:false,resetEmail:'',resetCode:'',pk:null};
 var rootA=$('#acctRoot'),ME=null;
 function fail(m,code){var e=new Error(m);if(code)e.code=code;return e}
@@ -1778,32 +1930,19 @@ function afterAuthChange(){syncPersonal();if(location.hash==='#account')renderAc
 function keepChanged(){if(!ME)return;ME.keep=Object.keys(keptSet).map(Number);persist()}
 function pullKeep(){if(!ME||!ME.keep||!ME.keep.length)return;var add=false;ME.keep.forEach(function(n){if(byN[n]&&!keptSet[n]){keptSet[n]=1;add=true}});if(add){store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));drawChips();drawGrid()}}
 
-/* ---- basket promo ---- */
-var promo=store.get('rg-promo')||'';
-function subtotal(){return cart.reduce(function(s,id){return s+byN[id].price},0)}
+/* ---- studio codes: shown in the shortlist to copy. They are entered on Etsy, never applied here, because this site is not a checkout ---- */
+var promo='';
 function renderTotals(){
-  if(promo&&!ownsCode(promo)){promo='';store.set('rg-promo','')}
-  var sub=subtotal(),pct=promo?CODES[promo].pct:0,off=Math.round(sub*pct)/100,d=$('#cartDisc');
-  d.hidden=!promo;d.innerHTML=promo?'<span>'+esc(promo)+' ('+pct+'% off)</span><b>-'+money(off)+'</b> <button class="rm" type="button" data-promo-clear="1">Remove</button>':'';
-  $('#cartTotal').textContent=money(sub-off);
   var u=cur(),h='';
-  if(u&&u.verified===false)h='<button class="assist-link" type="button" data-goto="account">Verify your email to use saved codes</button>';
-  else if(u&&u.codes.length)h=u.codes.map(function(c){return '<button class="chip" type="button" data-promo="'+c+'" aria-pressed="'+(promo===c)+'">'+c+'</button>'}).join('');
-  else h='<button class="assist-link" type="button" data-goto="account">Sign in to use saved codes</button>';
+  if(u&&u.verified===false)h='<button class="assist-link" type="button" data-goto="account">Verify your email to see your studio codes</button>';
+  else if(u&&u.codes.length)h='<p class="fine">Your studio codes. Copy one, then enter it on Etsy if the listing accepts coupons.</p>'+u.codes.map(function(c){return '<button class="chip" type="button" data-copycode="'+c+'">'+c+' (copy)</button>'}).join('');
   $('#promoChips').innerHTML=h;
 }
-function applyPromo(c){c=(c||'').trim().toUpperCase();
-  if(!CODES[c]){toast('That code is not recognised');return false}
-  if(!cur()){toast('Sign in to use saved codes');return false}
-  if(cur().verified===false){toast('Verify your email to use saved codes');return false}
-  if(!ownsCode(c)){toast('That code is not saved to your account');return false}
-  promo=c;store.set('rg-promo',c);renderTotals();toast(c+' applied to the basket total');return true}
+function copyCode(c){try{navigator.clipboard.writeText(c).then(function(){toast(c+' copied')},function(){toast('Code: '+c)})}catch(x){toast('Code: '+c)}}
 document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-promo]');if(b){applyPromo(b.dataset.promo);return}
-  if(e.target.closest('[data-promo-clear]')){promo='';store.set('rg-promo','');renderTotals();return}
+  var b=e.target.closest('[data-copycode]');if(b){copyCode(b.dataset.copycode);return}
   var g=e.target.closest('[data-goto]');if(g){e.preventDefault();closeCart();go(g.dataset.goto)}
 });
-$('#promoForm').addEventListener('submit',function(e){e.preventDefault();var i=$('#promoIn');if(applyPromo(i.value))i.value=''});
 
 /* ---- personalisation ---- */
 function score(p){var u=cur(),pr=u&&u.prefs;if(!pr)return 0;var s=0;
@@ -1856,7 +1995,7 @@ function authView(){
     body='<form data-form="in" novalidate><h2>Welcome back</h2>'+oauthRow()+fld('Email','email','email','email webauthn')+pwFld('Password','password','current-password')+'<p class="err" role="alert" hidden></p><button class="btn" type="submit">Sign in</button><p class="fine"><button class="linkish" type="button" data-act="forgot">Forgot your password?</button></p></form>';
   }else{
     body='<form data-form="up" novalidate><h2>Create an account</h2><p class="lede">Save pieces you love, keep your preferences on every device and collect studio codes.</p>'+oauthRow()+fld('Name','name','text','name')+fld('Email','email','email','email')+pwFld('Password (8 or more characters)','password','new-password')+
-    (remote()?'':'<label class="opt news"><input type="checkbox" name="ack" required><span>I understand this is a preview account kept only in this browser.</span></label>')+'<p class="err" role="alert" hidden></p><button class="btn" type="submit">Continue</button></form>';
+    (remote()?'':'<label class="opt news"><input type="checkbox" name="ack" required><span>I understand this is a preview account kept only in this browser.</span></label>')+'<p class="fine consent">By creating an account you agree to the <a href="#terms">terms of use</a> and the <a href="#privacy">privacy policy</a>. Emails stay off unless you switch them on.</p>'+'<p class="err" role="alert" hidden></p><button class="btn" type="submit">Continue</button></form>';
   }
   return '<div class="a-head"><p class="eyebrow">Your account</p><h1>'+(acct.tab==='in'?'Sign in':'Join the studio')+'</h1></div>'+notice()+'<div class="a-card glass">'+tabs+body+'</div>';
 }
@@ -1893,7 +2032,7 @@ function portalView(u){
   }else if(acct.ptab==='prefs'){
     b='<form data-form="prefs"><h2>Preferences</h2><p class="lede">These change the order of the collection and the pieces suggested to you.</p>'+qHTML(u.prefs,u.emailPrefs)+'<p class="err" role="alert" hidden></p><button class="btn" type="submit">Save preferences</button></form>';
   }else if(acct.ptab==='codes'){
-    b='<h2>Saved codes</h2><p class="lede">Codes are kept with your account. Use one in your basket to see the total change.</p><ul class="codes">'+(u.codes.length?u.codes.map(function(c){return '<li class="code"><div><b>'+c+'</b><span>'+CODES[c].pct+'% off | '+esc(CODES[c].label)+'</span></div><div class="cta-row"><button class="btn btn-ghost btn-sm" type="button" data-act="copy:'+c+'">Copy</button><button class="btn btn-sm" type="button" data-act="use:'+c+'">Use in basket</button></div></li>'}).join(''):'<li class="code"><span>'+(u.verified===false?'Verify your email to receive your welcome code.':'No codes yet.')+'</span></li>')+'</ul><p class="fine">Codes change the total in your basket here. Checkout happens on Etsy, so matching Etsy coupons will be set up by the studio when this goes live.</p>'+
+    b='<h2>Saved codes</h2><p class="lede">Codes are kept with your account. Copy one and enter it on Etsy at checkout, where the studio has set it up as a coupon.</p><ul class="codes">'+(u.codes.length?u.codes.map(function(c){return '<li class="code"><div><b>'+c+'</b><span>'+CODES[c].pct+'% off | '+esc(CODES[c].label)+'</span></div><div class="cta-row"><button class="btn btn-ghost btn-sm" type="button" data-act="copy:'+c+'">Copy</button><button class="btn btn-sm" type="button" data-act="use:'+c+'">Copy again</button></div></li>'}).join(''):'<li class="code"><span>'+(u.verified===false?'Verify your email to receive your welcome code.':'No codes yet.')+'</span></li>')+'</ul><p class="fine">This site never applies a code. You enter it on Etsy, and it only works where the studio has set up a matching Etsy coupon.</p>'+
       (u.codes.indexOf('FORYOU5')<0&&u.verified!==false?'<p class="fine">Answer the preference questions to unlock FORYOU5.</p>':'');
   }else{
     var social=(u.providers||[]).filter(function(p){return p!=='email'});
@@ -1977,17 +2116,17 @@ rootA.addEventListener('click',function(e){
   else if(a.indexOf('pkdel:')===0){Auth.pkDelete(a.slice(6)).then(function(){acct.pk=null;renderAccount();toast('Passkey removed')}).catch(oops);return}
   else if(a==='resend'){var em=ME?ME.email:acct.pending;Auth.resend(em).then(function(m){toast(m)}).catch(oops);return}
   else if(a==='vprev'){Auth.verifyPreview(acct.pending||(ME&&ME.email)).then(function(){acct.step=0;finishSignIn('Email verified (preview). WELCOME10 is saved for you.')}).catch(oops);return}
-  else if(a==='signout'){Auth.signOut().then(function(){promo='';store.set('rg-promo','');state.sort='studio';$('#sort').value='studio';acct.pk=null;acct.skipQ=false;syncPersonal();renderAccount();toast('Signed out')});return}
+  else if(a==='signout'){Auth.signOut().then(function(){state.sort='studio';$('#sort').value='studio';acct.pk=null;acct.skipQ=false;syncPersonal();renderAccount();toast('Signed out')});return}
   else if(a==='del'){if(!acct.confirmDel){acct.confirmDel=true;setTimeout(function(){acct.confirmDel=false},6000)}else{Auth.remove().then(function(){promo='';state.sort='studio';$('#sort').value='studio';acct.confirmDel=false;acct.pk=null;syncPersonal();renderAccount();toast('Account deleted')}).catch(oops);return}}
   else if(a.indexOf('copy:')===0){var c=a.slice(5);try{navigator.clipboard.writeText(c).then(function(){toast(c+' copied')},function(){toast('Code: '+c)})}catch(x){toast('Code: '+c)}return}
-  else if(a.indexOf('use:')===0){if(applyPromo(a.slice(4)))openCart();return}
+  else if(a.indexOf('use:')===0){copyCode(a.slice(4));return}
   else if(a==='seeforyou'){state.sort='foryou';$('#sort').value='foryou';state.cat='All';state.fam=null;state.kept=false;drawGrid();go('collection');return}
   renderAccount();
 });
 $('#acctBtn').addEventListener('click',function(){go('account')});
 Auth.init().catch(function(x){if(remote()){Auth=Local;return Local.init().then(function(){toast('Account service unavailable. Using preview accounts.')})}}).then(function(){acct.ready=true;syncPersonal();pullKeep();if(location.hash==='#account')renderAccount()});
 /* ============ ROUTER: each section is its own page, addressed by #name ============ */
-var PAGES=['home','collection','studio','drops','community','team','account'],ALIAS={philosophy:'studio',process:'studio'},pages=$$('.page'),curKey=null,nav=$('#nav'),menuBtn=$('#menuBtn');
+var PAGES=['home','collection','studio','drops','community','team','account','privacy','terms'],ALIAS={philosophy:'studio',process:'studio'},pages=$$('.page'),curKey=null,nav=$('#nav'),menuBtn=$('#menuBtn');
 function go(name){if(location.hash.slice(1)!==name)location.hash=name;render()}
 function moveInd(){var a=$('#nav a[aria-current="page"]'),ind=$('.nav-ind');
   if(!a||getComputedStyle(ind).display==='none'){ind.style.opacity=0;return}
