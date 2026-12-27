@@ -77,3 +77,9 @@ begin
 end $$;
 revoke all on function public.delete_my_account() from public;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- Permissions. Newer Supabase projects do not give the signed-in role access to new tables automatically,
+-- which causes "permission denied for table profiles". Row level security above still limits everyone to their own rows.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.user_codes to authenticated;
