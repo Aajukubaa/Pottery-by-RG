@@ -903,7 +903,7 @@ footer .f-base a{text-decoration:underline;text-underline-offset:3px}
 <div role="row"><b role="columnheader">What</b><b role="columnheader">Why</b><b role="columnheader">Basis</b></div>
 <div role="row"><span role="cell">Email address, and a password or passkey, when you create an account</span><span role="cell">To make your account, sign you in, and let you reset a password. Passwords are never stored in readable form, and passkeys only keep a public key.</span><span role="cell">Contract (providing the account you asked for)</span></div>
 <div role="row"><span role="cell">Your name, if you give it</span><span role="cell">To greet you in your account.</span><span role="cell">Contract</span></div>
-<div role="row"><span role="cell">Sign-in with Google or Apple, if you use it</span><span role="cell">Google or Apple tells us your verified email address and, if you allow it, your name. We receive nothing else from them.</span><span role="cell">Contract</span></div>
+<div role="row"><span role="cell">Sign-in with Google, if you use it</span><span role="cell">Google tells us your verified email address and, if you allow it, your name. We receive nothing else from them.</span><span role="cell">Contract</span></div>
 <div role="row"><span role="cell">Questionnaire answers: the kinds of pieces and glazes you like</span><span role="cell">To put pieces you might like first. You can skip the questions, and change them any time.</span><span role="cell">Consent</span></div>
 <div role="row"><span role="cell">Pieces you have &#8220;kept&#8221;, and studio codes saved to your account</span><span role="cell">So your shelf and your discount codes are there on every device you sign in on.</span><span role="cell">Contract</span></div>
 <div role="row"><span role="cell">Email preferences, and the time you chose them</span><span role="cell">To send only the emails you asked for, and to prove you asked.</span><span role="cell">Consent</span></div>
@@ -920,7 +920,7 @@ footer .f-base a{text-decoration:underline;text-underline-offset:3px}
 <h3>Who else handles your data</h3>
 <ul>
 <li><b>Supabase</b> stores account data (email, name, preferences, kept pieces, codes) and runs sign-in and passkeys. It acts for us under its data processing terms.</li>
-<li><b>Google and Apple</b> only if you choose to sign in with them.</li>
+<li><b>Google</b> only if you choose to sign in with it.</li>
 <li><b>An email service</b> delivers account emails, and any marketing emails you opted into.</li>
 <li><b>GitHub Pages</b> hosts this website, so it sees the technical details any web host sees (your IP address and the pages requested).</li>
 <li><b>Google Fonts</b> supplies the typefaces, so your browser contacts Google to fetch them.</li>
@@ -1079,14 +1079,14 @@ var CONFIG={
   etsy:{
     mode:'feed',                   /* 'feed' = every product comes from data/listings.json (the Etsy shop) | 'api' = same JSON from a proxy you host */
     feedUrl:'data/listings.json',  /* written by the GitHub Action in .github/workflows/sync-etsy.yml, every 3 hours */
-    proxyUrl:'',                   /* only for mode 'api': a Cloudflare Worker / serverless URL that returns the same JSON */
+    proxyUrl:'',                   /* live Etsy proxy address (Cloudflare Worker), see etsy-proxy.js */
     maxAgeHours:6,                 /* Etsy API terms: listing details may not be shown more than 6 hours older than on Etsy. Past this age the page shows no listing details at all. Do not raise it. */
     useImages:true                 /* the Etsy listing photos are the product photos */
   },
   auth:{
     provider:'supabase',           /* 'local' = this browser only (preview) | 'supabase' = real accounts, synced across devices */
     supabase:{url:'https://roasalbmhwybfbyshzfe.supabase.co',anonKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvYXNhbGJtaHd5YmZieXNoemZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMzA2NzksImV4cCI6MjExMzkwNjY3OX0.V2ax9BhTzn25zIpTTFoOoBz3-3IvqnQFuw-koE3kSiE'},
-    social:{google:true,apple:true},   /* shown only when provider is 'supabase' and the provider is enabled in the Supabase dashboard */
+    social:{google:true,apple:false},   /* shown only when provider is 'supabase' and the provider is enabled in the Supabase dashboard */
     passkeys:true,
     siteUrl:'https://aajukubaa.github.io/Pottery-by-RG/'                     /* your live address, used for email links, e.g. https://username.github.io/repo/ */
   }
@@ -1723,7 +1723,7 @@ function toPiece(l){
       key=(title+' '+tags.join(' ')).toLowerCase(),colour=colourFor([title,tags.join(' '),full.slice(0,300)]);
   var imgs=(l.imgs&&l.imgs.length?l.imgs:(l.img?[l.img]:[])).filter(function(u){return /^https:\/\//.test(u)});
   var p={n:+l.id,title:title,name:shortName(title),type:title,size:'Medium',price:+l.price||0,cur:l.currency||'GBP',qty:l.qty==null?1:+l.qty,
-    cat:kindFor(key),colour:colour||'clear',desc:blurb(full),full:full,img:imgs[0]||'',imgs:imgs,listingUrl:l.url,tags:tags};
+    cat:(l.section&&String(l.section).trim())||kindFor(key),colour:colour||'clear',desc:blurb(full),full:full,img:imgs[0]||'',imgs:imgs,listingUrl:l.url,tags:tags};
   p.fam=colour?famOf(p):'';p.sold=p.qty<=0;
   return p;
 }
@@ -1782,12 +1782,22 @@ document.addEventListener('error',function(e){
   else if(t.dataset.hero==='1')renderHero(null);
   else if(t.dataset.hero==='0'&&curP){var b=t.parentNode;b.innerHTML=artOf(curP,VIEWS[0][0])}
 },true);
+function fetchFeed(url){
+  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},9000);
+  return fetch(url,{cache:'no-cache',signal:ctl&&ctl.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json()},function(e){clearTimeout(t);throw e});
+}
+/* Tries the live proxy first (always fresh), then the committed data/listings.json. A list older than 6 hours is skipped in favour of the next source. */
 function loadEtsy(){
   var C=CONFIG.etsy;
-  if(C.mode==='sample'||(SAMPLE_FEED&&C.mode==='sample')){setCatalogue(SAMPLE_FEED,true);return}
-  var url=C.mode==='api'?C.proxyUrl:C.feedUrl;if(!url){catalogueFailed();return}
-  var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort()},9000);
-  fetch(url,{cache:'no-cache',signal:ctl&&ctl.signal}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(f){clearTimeout(t);setCatalogue(f,false)}).catch(function(){clearTimeout(t);catalogueFailed()});
+  if(C.mode==='sample'){setCatalogue(SAMPLE_FEED,true);return}
+  var urls=[];if(C.proxyUrl)urls.push(C.proxyUrl);if(C.feedUrl)urls.push(C.feedUrl);
+  (function next(i){
+    if(i>=urls.length){catalogueFailed();return}
+    fetchFeed(urls[i]).then(function(f){
+      if(i<urls.length-1&&tooOld(Date.parse(f&&f.generatedAt)))return next(i+1);
+      setCatalogue(f,false);
+    }).catch(function(){next(i+1)});
+  })(0);
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&CAT.state!=='loading'&&!CAT.sample&&Date.now()-(loadEtsy.last||0)>6e5){loadEtsy.last=Date.now();loadEtsy()}});
 loadEtsy.last=Date.now();loadEtsy();
@@ -1803,7 +1813,9 @@ var GOALS=['Something for myself','A gift for someone','For my home','Building a
 var BUDGETS=[['u25','Under £25',25],['u50','Up to £50',50],['u100','Up to £100',100],['any','No limit',1e9]];
 var SEASONS=['Lunar New Year','Mother’s Day','Diwali'];
 var TOPICS=[['drops','New one-of-a-kind drops','When a fresh batch goes live on Etsy.'],['restock','Restock alerts','When a style you looked at comes back.'],['seasonal','Seasonal collection previews','A first look before each seasonal drop.'],['journal','Studio journal updates','Occasional notes from the studio. No more than monthly.']];
-var KINDN=['Bowls','Diya bowls','Trinket dishes','Plates & palettes','Bud vases','Cups & pourers','Platters'],FAMN=FAMS.map(function(f){return f[0]});
+var KINDN_DEFAULT=['Bowls','Diya bowls','Trinket dishes','Plates & palettes','Bud vases','Cups & pourers','Platters'];
+function kindsList(){return CATS.length>1?CATS.slice(1):KINDN_DEFAULT}
+var FAMN=FAMS.map(function(f){return f[0]});
 var acct={tab:'up',view:'main',ptab:'home',confirmDel:false,draft:null,pending:'',skipQ:false,busy:false,ready:false,resetEmail:'',resetCode:'',pk:null};
 var rootA=$('#acctRoot'),ME=null;
 function fail(m,code){var e=new Error(m);if(code)e.code=code;return e}
@@ -1974,7 +1986,7 @@ function mailHTML(ep){ep=ep||blankEmail();
    '<div class="seasons" data-seasons="1"'+(ep.topics.indexOf('seasonal')>-1?'':' hidden')+'><p class="fine">Which seasons?</p><div class="opts">'+opts('seasons','checkbox',SEASONS,ep.seasons||[])+'</div></div></div></fieldset>'}
 function qHTML(p,ep){p=p||{};
   return '<fieldset class="q"><legend>What brings you here?</legend><div class="opts">'+opts('goal','radio',GOALS,[p.goal||''])+'</div></fieldset>'+
-  '<fieldset class="q"><legend>Which pieces do you look at first?</legend><div class="opts">'+opts('kinds','checkbox',KINDN,p.kinds||[])+'</div></fieldset>'+
+  '<fieldset class="q"><legend>Which pieces do you look at first?</legend><div class="opts">'+opts('kinds','checkbox',kindsList(),p.kinds||[])+'</div></fieldset>'+
   '<fieldset class="q"><legend>Glazes you reach for</legend><div class="opts">'+opts('fams','checkbox',FAMN,p.fams||[])+'</div></fieldset>'+
   '<fieldset class="q"><legend>A comfortable price per piece</legend><div class="opts">'+opts('budget','radio',BUDGETS,[p.budget||''])+'</div></fieldset>'+mailHTML(ep)}
 function readQ(form){var f=new FormData(form),on=!!f.get('mailon'),old=(ME&&ME.emailPrefs)||blankEmail(),tp=on?f.getAll('topics'):[];
