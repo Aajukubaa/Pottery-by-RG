@@ -1,6 +1,7 @@
-// Runs in GitHub Actions (Node 20+). Reads your public Etsy listings and writes data/listings.json.
+// Runs in GitHub Actions (Node 20+), every hour or so. Reads ALL active listings from the Etsy shop and writes data/listings.json.
+// The website uses this file as its only product source: Etsy titles, photos, prices, descriptions and links, nothing typed by hand.
 // The key stays in GitHub Secrets: it is never in the website code.
-import { writeFile } from 'node:fs/promises';
+import { writeFile, readFile } from 'node:fs/promises';
 
 const KEYSTRING = process.env.ETSY_API_KEYSTRING;
 const SECRET = process.env.ETSY_API_SECRET;
@@ -32,14 +33,22 @@ if (!SHOP_ID) {
   if (!SHOP_ID) throw new Error('Could not find the shop id for ' + SHOP_NAME);
 }
 
+// Shop sections are the categories you set up in Shop Manager. The site uses them as its filter names so they always match Etsy.
+const sections = {};
+try {
+  const sec = await get(`/shops/${SHOP_ID}/sections`);
+  for (const x of sec.results || []) sections[x.shop_section_id] = x.title;
+} catch (e) { console.error('Could not read shop sections, continuing without them:', e.message); }
+
 const listings = [];
 for (let offset = 0; ; offset += 100) {
-  const page = await get(`/shops/${SHOP_ID}/listings/active?limit=100&offset=${offset}&includes=Images`);
+  const page = await get(`/shops/${SHOP_ID}/listings/active?limit=100&offset=${offset}&sort_on=created&sort_order=desc&includes=Images`);
   for (const l of page.results || []) {
     const imgs = (l.images || []).map(i => i.url_570xN || i.url_fullxfull).filter(Boolean);
     listings.push({
       id: l.listing_id,
       title: l.title,
+      description: (l.description || '').slice(0, 4000),
       url: l.url,
       price: l.price ? l.price.amount / l.price.divisor : 0,
       currency: l.price?.currency_code || 'GBP',
@@ -47,12 +56,19 @@ for (let offset = 0; ; offset += 100) {
       state: l.state,                 // 'active' for everything returned here
       img: imgs[0] || '',
       imgs: imgs.slice(0, 4),
-      skus: l.skus || [],
+      section: sections[l.shop_section_id] || '',
       tags: l.tags || [],
       updated: l.last_modified_timestamp ? new Date(l.last_modified_timestamp * 1000).toISOString() : null
     });
   }
   if (!page.results || page.results.length < 100) break;
+}
+
+// Safety: if Etsy answers with zero listings, keep the previous file instead of blanking the shop page.
+if (listings.length === 0) {
+  let had = 0;
+  try { had = JSON.parse(await readFile('data/listings.json', 'utf8')).listings?.length || 0; } catch {}
+  if (had > 0) { console.error(`Etsy returned 0 listings but the current file has ${had}. Keeping it. Check the shop and the API key.`); process.exit(1); }
 }
 
 await writeFile('data/listings.json', JSON.stringify({
