@@ -724,10 +724,61 @@ footer .f-base a{text-decoration:underline;text-underline-offset:3px}
 
 .card .ext{display:inline-block;margin:.2rem 0 .1rem;font:500 .78rem/1.4 var(--f-mono);text-decoration:underline;text-underline-offset:3px;color:inherit;opacity:.85}
 .etsy-attr{max-width:62ch}
+
+/* ---- announcements, nudges, member counter, admin ---- */
+:root{--ann:0px}
+body{padding-top:var(--ann)}
+.dock{top:calc(env(safe-area-inset-top,0px) + 12px + var(--ann))}
+.annbar{position:fixed;z-index:95;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;padding:.55rem 2.8rem .55rem 1rem;font-size:.9rem;line-height:1.35;text-align:center;background:var(--stone);color:var(--stone-ink)}
+.annbar[hidden]{display:none}
+.annbar p{margin:0}.annbar a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-left:.4em}
+.annbar.tone-promo{background:var(--terra);color:var(--on-terra)}
+.annbar.tone-alert{background:#7d2a18;color:#fff}
+.annbar button{all:unset;cursor:pointer;position:absolute;right:.4rem;top:50%;transform:translateY(-50%);width:2rem;height:2rem;display:grid;place-items:center;font-size:1.3rem;border-radius:50%}
+.annbar button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+body.in [data-nudge="out"]{display:none!important}
+.nudge{padding-block:.5rem 2rem}
+.nudge-card{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between;border-radius:28px;padding:1.4rem 1.6rem}
+.nudge-card h2{font-size:clamp(1.4rem,3.2vw,1.9rem);margin:.2rem 0 .4rem}
+.nudge-card .lede{margin:0;max-width:52ch}
+.nudge-bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;border-radius:20px;padding:.8rem 1.1rem;margin-bottom:1rem;font-size:.92rem}
+.nudge-bar p{margin:0}
+.nudge-s{font-size:.88rem;color:var(--ink-2)}
+.nudge-s a{color:var(--terra-text);font-weight:600}
+.count-pill{display:inline-flex;align-items:center;gap:.5em;margin:.7rem 0 0;padding:.35em .9em;border-radius:999px;background:var(--glass);border:1px solid var(--glass-bd);font-size:.86rem;color:var(--ink-2)}
+.count-pill[hidden]{display:none}
+.count-pill i{width:.55em;height:.55em;border-radius:50%;background:var(--terra);animation:cpulse 2.4s ease-out infinite}
+@keyframes cpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--terra) 50%,transparent)}70%,100%{box-shadow:0 0 0 .6em transparent}}
+@media (prefers-reduced-motion:reduce){.count-pill i{animation:none}}
+.count-pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.adm{max-width:60rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem;margin:1rem 0}
+.tile{padding:1rem;border-radius:20px;background:var(--glass);border:1px solid var(--glass-bd)}
+.tile b{display:block;font-weight:600;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:.82rem;color:var(--ink-2)}
+.adm-list{list-style:none;padding:0;margin:.5rem 0 1.2rem;display:grid;gap:.6rem}
+.adm-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;padding:.8rem 1rem;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+.adm-row>div:first-child{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1 1 16rem}
+.adm-row span{font-size:.84rem;color:var(--ink-2);overflow-wrap:anywhere}
+.pill{display:inline-block;margin-left:.5em;padding:.1em .6em;border-radius:999px;font-size:.72rem;font-weight:600;background:var(--tag)}
+.pill.on{background:color-mix(in srgb,#4f7a4a 28%,transparent)}
+.pill.soon{background:color-mix(in srgb,#b8862f 28%,transparent)}
+.pill.off{opacity:.7}
+.adm .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0 .9rem}
+.adm textarea,.adm select{font:inherit;font-size:1rem;color:var(--ink);background:var(--glass-2);border:1px solid var(--glass-bd);border-radius:14px;padding:.7em .9em;width:100%;min-width:0}
+.adm textarea:focus-visible,.adm select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.chk{display:flex;gap:.5em;align-items:center;margin:.3rem 0 .9rem;font-size:.92rem}
+.qk{display:flex;flex-wrap:wrap;gap:.4rem;margin:-.4rem 0 .9rem}
+.sub-wrap{overflow-x:auto}
+table.sub{width:100%;border-collapse:collapse;font-size:.88rem}
+.sub th,.sub td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.redeem{display:flex;gap:.6rem;align-items:flex-end;flex-wrap:wrap;margin-top:1rem}
+.redeem .fld{flex:1 1 12rem;margin:0}
 </style>
 </head>
 <body>
 
+<div class="annbar" id="annBar" role="region" aria-label="Announcement" hidden></div>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .22  0 0 0 0 .15  0 0 0 0 .1  0 0 0 1.1 -.38"/></filter></svg>
 <header class="dock" id="dock"><div class="dockbar glass">
@@ -769,6 +820,7 @@ footer .f-base a{text-decoration:underline;text-underline-offset:3px}
 </section>
 
 
+<section class="wrap nudge" data-nudge="out" aria-labelledby="h-nudge"><div class="nudge-card glass"><div><p class="eyebrow">For members</p><h2 id="h-nudge">Codes you will not find anywhere else</h2><p class="lede">A free account unlocks studio codes, keeps the pieces you love, and puts you first in line for small-batch drops. Switch on updates and the secret codes arrive in your inbox before anyone else sees them.</p><p class="count-pill" data-members hidden><i></i><b data-n>0</b> <span data-t>members have joined the studio list</span></p></div><div class="cta-row"><a class="btn" href="#account">Create a free account</a></div></div></section>
 <section class="wrap home-shelf" aria-labelledby="h-shelf"><div class="sec-head"><div class="l"><p class="eyebrow">Fresh from the shelf</p><h2 id="h-shelf">A few to start with</h2></div><a class="btn btn-ghost" href="#collection">See the whole collection</a></div><ul class="grid" id="homeGrid"></ul></section>
 <section class="wrap doors" aria-label="Explore the studio"><a class="door glass" href="#studio"><div><h3>The studio</h3><p>The wabi-sabi way of working, then clay to kiln in four steps.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="door glass" href="#drops"><div><h3>Upcoming drops</h3><p>Short windows around gift-giving dates.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="door glass" href="#community"><div><h3>Community</h3><p>Instagram, Pinterest and Etsy reviews.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="door glass" href="#team"><div><h3>Meet the team</h3><p>The maker and the people in her corner.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="door glass" href="#collection"><div><h3>The collection</h3><p>Every piece on the shelf, one of a kind.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="door glass" href="#account"><div><h3>Your account</h3><p>Saved codes and preferences, kept in this browser.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></section>
 <section class="wrap"><div class="strip glass"><p id="homeNext"></p><a class="btn" href="#drops">See upcoming drops</a></div></section>
@@ -797,6 +849,7 @@ footer .f-base a{text-decoration:underline;text-underline-offset:3px}
         </label>
       </div>
     </div>
+    <div class="nudge-bar glass" data-nudge="out"><p>Members get studio codes that are not shown anywhere else.</p><a class="btn btn-sm" href="#account">Make a free account</a></div>
     <ul class="grid" id="grid"></ul>
     <div class="more">
       <button class="btn btn-ghost" id="moreBtn" type="button">Show more pieces</button>
@@ -991,6 +1044,7 @@ footer .f-base a{text-decoration:underline;text-underline-offset:3px}
 <p>If these terms change in a way that matters, the date above changes. These terms are governed by the law of England and Wales, and the courts of England and Wales can hear any dispute, although if you live elsewhere in the UK you may also use your local courts.</p>
 </div></section></div>
 <div class="page" data-page="account" hidden><section class="wrap acct" id="acctRoot" aria-label="Account"></section></div>
+<div class="page" data-page="admin" hidden><section class="wrap acct adm" id="adminRoot" aria-label="Admin"></section></div>
 </main>
 <svg class="foot-edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 V26 C140,6 260,40 420,24 S700,4 880,22 S1180,42 1320,20 S1420,14 1440,22 V48Z"/></svg>
 <footer id="visit">
@@ -1000,6 +1054,7 @@ footer .f-base a{text-decoration:underline;text-underline-offset:3px}
         <span class="logo logo-foot" role="img" aria-label="Pottery by RG"></span>
         <p>Hand-built ceramics, made once each. Sold through the Etsy shop and at markets.</p>
         <a class="btn" href="https://www.etsy.com/uk/shop/PotterybyRG" target="_blank" rel="noopener" style="align-self:flex-start">Open the Etsy shop</a>
+        <p class="nudge-s" data-nudge="out"><a href="#account">Make a free account</a> for studio codes and first word on new drops.</p>
       </div>
       <div class="f-col">
         <h3>Find the work</h3>
@@ -1079,7 +1134,8 @@ var CONFIG={
   etsy:{
     mode:'feed',                   /* 'feed' = every product comes from data/listings.json (the Etsy shop) | 'api' = same JSON from a proxy you host */
     feedUrl:'data/listings.json',  /* written by the GitHub Action in .github/workflows/sync-etsy.yml, every 3 hours */
-    proxyUrl:'',                   /* live Etsy proxy address (Cloudflare Worker), see etsy-proxy.js */
+    proxyUrl:'https://rg-etsy.kabirbhuchar.workers.dev',
+    /* live Etsy proxy address (Cloudflare Worker), see etsy-proxy.js */
     maxAgeHours:6,                 /* Etsy API terms: listing details may not be shown more than 6 hours older than on Etsy. Past this age the page shows no listing details at all. Do not raise it. */
     useImages:true                 /* the Etsy listing photos are the product photos */
   },
@@ -1493,7 +1549,7 @@ function renderProduct(n){
    '<div class="pd-info glass"><div class="pd-row"><span class="label">'+esc(p.cat)+'</span></div>'+
    '<h1>'+esc(p.title)+'</h1><p class="pd-price">'+money(p.price)+'</p>'+availLine(p)+
    (p.full?'<div class="pd-desc">'+paras(p.full)+'</div>':'')+
-   '<p>One of a kind. Hand-built, so the glaze, rim and weight differ from any other piece.</p>'+
+   '<p>One of a kind. Hand-built, so the glaze, rim and weight differ from any other piece.</p>'+(ME?'':'<p class="nudge-s"><a href="#account">Make a free account</a> to keep this piece and get studio codes.</p>')+
    '<div class="pd-btns">'+addBtn(p,'')+'<a class="btn btn-ghost" href="'+esc(etsyUrl(p))+'" target="_blank" rel="noopener">View on Etsy<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></div>'+
    '<button class="keep" type="button" data-keep="'+p.n+'" aria-pressed="'+k+'" style="align-self:flex-start">'+(k?'Kept':'Keep')+'</button>'+
    '<dl class="specs"><dt>Kind</dt><dd>'+esc(p.cat)+'</dd>'+(p.fam?'<dt>Glaze</dt><dd>'+esc(p.fam)+'</dd>':'')+'<dt>Made</dt><dd>Hand-built and kiln fired</dd><dt>Sold by</dt><dd>Pottery by RG, on Etsy</dd></dl>'+
@@ -1836,6 +1892,8 @@ function hashPw(salt,pw){
 function blankEmail(){return {on:false,topics:[],seasons:[],at:null}}
 function firstName(u){return (u.name||'').split(' ')[0]||'there'}
 function cur(){return ME}
+function codeInfo(c){return (ME&&ME.codeInfo&&ME.codeInfo[c])||CODES[c]||{pct:0,label:''}}
+function codeLive(c){var i=codeInfo(c);return i.active!==false&&!(i.expires_at&&Date.parse(i.expires_at)<=Date.now())}
 function ownsCode(c){return !!ME&&ME.verified!==false&&ME.codes.indexOf(c)>-1}
 function hasPrefs(u){var p=u&&u.prefs;return !!p&&((p.kinds||[]).length||(p.fams||[]).length||p.budget||p.goal)}
 function passkeysSupported(){return !!(CONFIG.auth.passkeys&&window.PublicKeyCredential&&navigator.credentials)}
@@ -1864,6 +1922,7 @@ var Local=(function(){
         if(u.verified===false)throw fail('Please verify your email first.','unverified');store.set('rg-session',u.email);load()})},
     oauth:function(p){return Promise.reject(fail((p==='google'?'Google':'Apple')+' sign-in switches on when the site is connected to its account service. Preview accounts use email only.'))},
     signOut:function(){store.set('rg-session','');ME=null;return Promise.resolve()},
+    stats:function(){return Promise.resolve(null)},announcements:function(){return Promise.resolve([])},rpc:function(){return Promise.reject(fail('The admin panel needs the real account service.'))},
     resend:function(){return Promise.resolve('Preview accounts do not send email. Use the preview button below.')},
     verifyPreview:function(em){var u=find(em);if(!u)return Promise.reject(fail('Account not found.'));
       var all=users();all[u.email].verified=true;if(all[u.email].codes.indexOf('WELCOME10')<0)all[u.email].codes.push('WELCOME10');
@@ -1873,7 +1932,7 @@ var Local=(function(){
       var s=newSalt();return hashPw(s,d.password).then(function(h){var all=users();all[u.email].salt=s;all[u.email].hash=h;saveUsers(all);delete resets[u.email]})},
     changePassword:function(o,n){var u=find(ME.email);return hashPw(u.salt,o).then(function(h){if(h!==u.hash)throw fail('Current password is not right.');var s=newSalt();return hashPw(s,n).then(function(h2){var all=users();all[u.email].salt=s;all[u.email].hash=h2;saveUsers(all)})})},
     save:function(){put({name:ME.name,prefs:ME.prefs,emailPrefs:ME.emailPrefs,keep:ME.keep,onboarded:ME.onboarded});return Promise.resolve()},
-    claim:function(c){if(ME.codes.indexOf(c)<0){var all=users();all[ME.email].codes.push(c);saveUsers(all);load()}return Promise.resolve()},
+    claim:function(c){if(!CODES[c])return Promise.reject(fail('That code is not valid, or it has expired.'));if(ME.codes.indexOf(c)<0){var all=users();all[ME.email].codes.push(c);saveUsers(all);load()}return Promise.resolve()},
     remove:function(){var all=users();delete all[ME.email];saveUsers(all);store.set('rg-session','');ME=null;return Promise.resolve()},
     /* passkeys: real WebAuthn on this device. The check runs in the browser, so it is a preview of the flow, not a security boundary. */
     pkList:function(){var u=find(ME.email);return Promise.resolve((u.passkeys||[]).map(function(k){return {id:k.id,name:k.name,created:k.created}}))},
@@ -1906,8 +1965,13 @@ var SB=(function(){
         row=row||{};
         ME={id:u.id,email:u.email,name:row.name||(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'',created:Date.parse(u.created_at)||Date.now(),verified:!!u.email_confirmed_at,
           prefs:row.prefs||{},emailPrefs:row.email_prefs&&row.email_prefs.topics?row.email_prefs:blankEmail(),keep:row.keep||[],codes:codes,onboarded:!!row.onboarded,providers:(u.app_metadata&&u.app_metadata.providers)||['email']};
-        if(ME.verified&&ME.codes.indexOf('WELCOME10')<0)return SB.claim('WELCOME10').catch(function(){});
+        return Promise.all([sb.rpc('is_admin').then(function(r){return !r.error&&r.data===true},function(){return false}),loadCodes()]).then(function(r){ME.admin=r[0];
+          if(!r[1]&&ME.verified&&ME.codes.indexOf('WELCOME10')<0)return sb.rpc('claim_code',{p_code:'WELCOME10'}).then(function(){ME.codes.push('WELCOME10')},function(){})});
       })})}
+  function loadCodes(){
+    return sb.rpc('my_codes').then(function(r){
+      if(r.error||!r.data){return sb.from('user_codes').select('code').eq('user_id',ME.id).then(function(x){ME.codes=((x.data)||[]).map(function(c){return c.code});ME.codeInfo=null;return false})}
+      ME.codeInfo={};r.data.forEach(function(c){ME.codeInfo[c.code]=c});ME.codes=r.data.map(function(c){return c.code});return true})}
   return {
     name:'supabase',
     init:function(){var C=CONFIG.auth.supabase;if(!C.url||!C.anonKey)return Promise.reject(fail('Account service is not configured yet.'));
@@ -1927,7 +1991,10 @@ var SB=(function(){
     resetComplete:function(d){return sb.auth.updateUser({password:d.password}).then(throwIf)},
     changePassword:function(o,n){return sb.auth.signInWithPassword({email:ME.email,password:o}).then(function(r){if(r.error)throw fail('Current password is not right.');return sb.auth.updateUser({password:n})}).then(throwIf)},
     save:function(){return sb.from('profiles').upsert({id:ME.id,name:ME.name,prefs:ME.prefs,email_prefs:ME.emailPrefs,keep:ME.keep,onboarded:ME.onboarded,updated_at:new Date().toISOString()}).then(throwIf)},
-    claim:function(c){return sb.rpc('claim_code',{p_code:c}).then(throwIf).then(function(){return sb.from('user_codes').select('code').eq('user_id',ME.id)}).then(function(r){ME.codes=((r.data)||[]).map(function(x){return x.code})})},
+    claim:function(c){return sb.rpc('claim_code',{p_code:c}).then(throwIf).then(loadCodes).then(function(){})},
+    stats:function(){return sb.rpc('public_stats').then(function(r){return r.error?null:r.data})},
+    announcements:function(){return sb.rpc('active_announcements').then(function(r){return r.error?[]:(r.data||[])})},
+    rpc:function(n,a){return sb.rpc(n,a||{}).then(throwIf).then(function(r){return r.data})},
     remove:function(){return sb.rpc('delete_my_account').then(throwIf).then(function(){return sb.auth.signOut()}).then(function(){ME=null})},
     pkList:function(){return sb.auth.passkey.list().then(function(r){throwIf(r);return (r.data||[]).map(function(k){return {id:k.id,name:k.friendly_name||'Passkey',created:Date.parse(k.created_at)}})})},
     pkAdd:function(){return sb.auth.registerPasskey().then(throwIf)},
@@ -1938,7 +2005,7 @@ var SB=(function(){
 var Auth=CONFIG.auth.provider==='supabase'?SB:Local;
 function remote(){return Auth.name==='supabase'}
 function persist(){return Auth.save().catch(function(e){toast('Could not save: '+fixMsg(e))})}
-function afterAuthChange(){syncPersonal();if(location.hash==='#account')renderAccount();pullKeep()}
+function afterAuthChange(){syncPersonal();if(location.hash==='#account')renderAccount();if(location.hash==='#admin'){adm.d={};loadAdmin()}pullKeep()}
 function keepChanged(){if(!ME)return;ME.keep=Object.keys(keptSet).map(Number);persist()}
 function pullKeep(){if(!ME||!ME.keep||!ME.keep.length)return;var add=false;ME.keep.forEach(function(n){if(byN[n]&&!keptSet[n]){keptSet[n]=1;add=true}});if(add){store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));drawChips();drawGrid()}}
 
@@ -1946,8 +2013,9 @@ function pullKeep(){if(!ME||!ME.keep||!ME.keep.length)return;var add=false;ME.ke
 var promo='';
 function renderTotals(){
   var u=cur(),h='';
-  if(u&&u.verified===false)h='<button class="assist-link" type="button" data-goto="account">Verify your email to see your studio codes</button>';
-  else if(u&&u.codes.length)h='<p class="fine">Your studio codes. Copy one, then enter it on Etsy if the listing accepts coupons.</p>'+u.codes.map(function(c){return '<button class="chip" type="button" data-copycode="'+c+'">'+c+' (copy)</button>'}).join('');
+  if(!u)h='<button class="assist-link" type="button" data-goto="account">Make a free account for studio codes</button>';
+  else if(u.verified===false)h='<button class="assist-link" type="button" data-goto="account">Verify your email to see your studio codes</button>';
+  else if(u.codes.filter(codeLive).length)h='<p class="fine">Your studio codes. Copy one, then enter it on Etsy if the listing accepts coupons.</p>'+u.codes.filter(codeLive).map(function(c){return '<button class="chip" type="button" data-copycode="'+c+'">'+c+' (copy)</button>'}).join('');
   $('#promoChips').innerHTML=h;
 }
 function copyCode(c){try{navigator.clipboard.writeText(c).then(function(){toast(c+' copied')},function(){toast('Code: '+c)})}catch(x){toast('Code: '+c)}}
@@ -1966,7 +2034,7 @@ function syncPersonal(){
   var sel=$('#sort'),o=sel.querySelector('[value="foryou"]'),u=cur(),on=hasPrefs(u);
   if(on&&!o){o=document.createElement('option');o.value='foryou';o.textContent='For you';sel.insertBefore(o,sel.firstChild)}
   if(!on&&o){o.remove();if(state.sort==='foryou'){state.sort='studio';sel.value='studio'}}
-  var b=$('#acctBtn'),dot=$('#acctDot');b.setAttribute('aria-label',u?'Account, '+firstName(u):'Sign in or create an account');dot.classList.toggle('on',!!u);
+  var b=$('#acctBtn'),dot=$('#acctDot');b.setAttribute('aria-label',u?'Account, '+firstName(u):'Sign in or create an account');dot.classList.toggle('on',!!u);document.body.classList.toggle('in',!!u);
   renderTotals();drawGrid();
 }
 function picks(){var l=PIECES.filter(function(p){return !inCart(p.n)});l.sort(function(a,b){return score(b)-score(a)||a.n-b.n});return l.slice(0,4)}
@@ -2038,14 +2106,15 @@ function portalView(u){
   var tabs='<div class="a-tabs" role="tablist">'+T.map(function(t){return '<button role="tab" type="button" data-act="p:'+t[0]+'" aria-selected="'+(acct.ptab===t[0])+'">'+t[1]+(t[0]==='codes'?'<small>'+u.codes.length+'</small>':'')+'</button>'}).join('')+'</div>';
   var b='';
   if(acct.ptab==='home'){
-    b='<h2>Hello, '+esc(firstName(u))+'</h2><p class="lede">Member since '+esc(new Date(u.created).toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'. '+(hasPrefs(u)?'Here are four pieces chosen from your preferences.':'Tell the shop what you like and it will sort the collection for you.')+'</p>'+
+    b='<h2>Hello, '+esc(firstName(u))+'</h2>'+(u.verified!==false&&!(u.emailPrefs&&u.emailPrefs.on)?'<div class="a-warn" role="status">Secret studio codes are sent to people who switch on updates. <button class="linkish" type="button" data-act="p:prefs">Choose updates</button></div>':'')+'<p class="lede">Member since '+esc(new Date(u.created).toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'. '+(hasPrefs(u)?'Here are four pieces chosen from your preferences.':'Tell the shop what you like and it will sort the collection for you.')+'</p>'+
       (hasPrefs(u)?'<ul class="grid pick">'+picks().map(card).join('')+'</ul><div class="cta-row"><button class="btn" type="button" data-act="seeforyou">See the whole collection, sorted for you</button></div>':'<div class="cta-row"><button class="btn" type="button" data-act="p:prefs">Set my preferences</button></div>')+
       '<p class="fine sync">'+(remote()?'Synced to your account across devices.':'Saved on this device only (preview).')+'</p>';
   }else if(acct.ptab==='prefs'){
     b='<form data-form="prefs"><h2>Preferences</h2><p class="lede">These change the order of the collection and the pieces suggested to you.</p>'+qHTML(u.prefs,u.emailPrefs)+'<p class="err" role="alert" hidden></p><button class="btn" type="submit">Save preferences</button></form>';
   }else if(acct.ptab==='codes'){
-    b='<h2>Saved codes</h2><p class="lede">Codes are kept with your account. Copy one and enter it on Etsy at checkout, where the studio has set it up as a coupon.</p><ul class="codes">'+(u.codes.length?u.codes.map(function(c){return '<li class="code"><div><b>'+c+'</b><span>'+CODES[c].pct+'% off | '+esc(CODES[c].label)+'</span></div><div class="cta-row"><button class="btn btn-ghost btn-sm" type="button" data-act="copy:'+c+'">Copy</button><button class="btn btn-sm" type="button" data-act="use:'+c+'">Copy again</button></div></li>'}).join(''):'<li class="code"><span>'+(u.verified===false?'Verify your email to receive your welcome code.':'No codes yet.')+'</span></li>')+'</ul><p class="fine">This site never applies a code. You enter it on Etsy, and it only works where the studio has set up a matching Etsy coupon.</p>'+
-      (u.codes.indexOf('FORYOU5')<0&&u.verified!==false?'<p class="fine">Answer the preference questions to unlock FORYOU5.</p>':'');
+    var cl=u.codes.map(function(c){var i=codeInfo(c),live=codeLive(c);return '<li class="code"'+(live?'':' style="opacity:.55"')+'><div><b>'+esc(c)+'</b><span>'+i.pct+'% off | '+esc(i.label||'')+(i.expires_at?' | '+(live?'ends ':'ended ')+esc(new Date(i.expires_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})):'')+'</span></div>'+(live?'<div class="cta-row"><button class="btn btn-sm" type="button" data-act="copy:'+esc(c)+'">Copy</button></div>':'<span class="fine">Expired</span>')+'</li>'}).join('');
+    b='<h2>Saved codes</h2><p class="lede">Codes are kept with your account. Copy one and enter it on Etsy at checkout, where the studio has set it up as a coupon.</p><ul class="codes">'+(cl||'<li class="code"><span>'+(u.verified===false?'Verify your email to receive your welcome code.':'No codes yet.')+'</span></li>')+'</ul><p class="fine">This site never applies a code. You enter it on Etsy, and it only works where the studio has set up a matching Etsy coupon.</p>'+
+      (u.verified===false?'':'<form class="redeem" data-form="redeem"><label class="fld"><span>Got a secret code from a studio email?</span><input name="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="24" placeholder="Enter it here" required></label><button class="btn btn-sm" type="submit">Add code</button><p class="err" role="alert" hidden></p></form>');
   }else{
     var social=(u.providers||[]).filter(function(p){return p!=='email'});
     b='<h2>Profile</h2>'+verifyBanner(u)+'<form data-form="name" class="inl">'+fld('Name','name','text','name','required value="'+esc(u.name)+'"')+'<button class="btn btn-sm" type="submit">Save name</button><p class="err" role="alert" hidden></p></form><p class="meta">Email: '+esc(u.email)+(social.length?' | signs in with '+esc(social.join(', ')):'')+'</p>'+
@@ -2053,7 +2122,7 @@ function portalView(u){
       pkBlock()+
       '<div class="danger"><button class="btn btn-ghost" type="button" data-act="signout">Sign out</button><button class="btn btn-ghost warn" type="button" data-act="del">'+(acct.confirmDel?'Press again to delete this account':'Delete account')+'</button></div>';
   }
-  return '<div class="a-head"><p class="eyebrow">Your account</p><h1>'+esc(u.name||u.email)+'</h1></div>'+notice()+'<div class="a-card glass">'+tabs+'<div class="a-body">'+b+'</div></div>';
+  return '<div class="a-head"><p class="eyebrow">Your account</p><h1>'+esc(u.name||u.email)+'</h1>'+(u.admin?'<a class="btn btn-sm" href="#admin">Open the admin panel</a>':'')+'</div>'+notice()+'<div class="a-card glass">'+tabs+'<div class="a-body">'+b+'</div></div>';
 }
 function renderAccount(){
   var u=cur(),h;acct.busy=false;
@@ -2067,6 +2136,7 @@ function renderAccount(){
   else if(acct.view==='verify')h=verifyView(acct.pending);
   else if(acct.view==='reset')h=resetView();
   else h=authView();
+  if(!u&&acct.ready&&!acct.draft)h=countPill()+h;
   rootA.innerHTML=h;Array.prototype.forEach.call(rootA.children,function(c,i){c.style.setProperty('--i',i)});
   if(u&&acct.ready&&acct.ptab==='me'&&acct.pk===null&&passkeysSupported()&&u.verified!==false)Auth.pkList().then(function(l){acct.pk=l;if(acct.ptab==='me')renderAccount()}).catch(function(){acct.pk=[];renderAccount()});
 }
@@ -2100,6 +2170,9 @@ rootA.addEventListener('submit',function(e){
     if(acct.draft){createAccount(q).catch(oops);return}
     ME.prefs=q.prefs;ME.emailPrefs=q.emailPrefs;ME.onboarded=true;
     Auth.save().then(function(){return hasPrefs(ME)?Auth.claim('FORYOU5'):null}).then(function(){busy(f,false);acct.skipQ=true;if(hasPrefs(ME)){state.sort='foryou'}syncPersonal();$('#sort').value=state.sort;acct.ptab='home';renderAccount();toast(ME.codes.indexOf('FORYOU5')>-1?'Saved. FORYOU5 is in your codes.':'Preferences saved')}).catch(oops);
+  }else if(k==='redeem'){
+    var rc=(d.get('code')||'').trim().toUpperCase();if(!rc)return err(f,'Type the code first.');busy(f,true);
+    Auth.claim(rc).then(function(){busy(f,false);renderAccount();toast(rc+' added to your codes')}).catch(oops);
   }else if(k==='name'){var n=(d.get('name')||'').trim();if(!n)return err(f,'Name cannot be empty.');ME.name=n;busy(f,true);Auth.save().then(function(){busy(f,false);syncPersonal();renderAccount();toast('Name updated')}).catch(oops);
   }else if(k==='pw'){if((d.get('pw')||'').length<8)return err(f,'Use at least 8 characters.');busy(f,true);
     Auth.changePassword(d.get('old')||'',d.get('pw')).then(function(){busy(f,false);renderAccount();toast('Password changed')}).catch(oops);
@@ -2136,9 +2209,157 @@ rootA.addEventListener('click',function(e){
   renderAccount();
 });
 $('#acctBtn').addEventListener('click',function(){go('account')});
-Auth.init().catch(function(x){if(remote()){Auth=Local;return Local.init().then(function(){toast('Account service unavailable. Using preview accounts.')})}}).then(function(){acct.ready=true;syncPersonal();pullKeep();if(location.hash==='#account')renderAccount()});
+Auth.init().catch(function(x){if(remote()){Auth=Local;return Local.init().then(function(){toast('Account service unavailable. Using preview accounts.')})}}).then(function(){acct.ready=true;syncPersonal();pullKeep();livePulls();if(location.hash==='#account')renderAccount();if(location.hash==='#admin')loadAdmin()});
+
+/* ============ MEMBER COUNTER + ANNOUNCEMENTS ============ */
+var COUNT=0,shown=0,cTimer=null;
+function countText(n){return n===1?'member has joined the studio list':'members have joined the studio list'}
+function countPill(){return COUNT>(CONFIG.counterMin||0)?'<p class="count-pill" data-members><i></i><b data-n>'+shown+'</b> <span data-t>'+countText(COUNT)+'</span></p>':''}
+function paintCount(v){shown=v;$$('[data-members]').forEach(function(el){var show=COUNT>(CONFIG.counterMin||0);el.hidden=!show;var b=el.querySelector('[data-n]');if(b)b.textContent=v.toLocaleString('en-GB');var t=el.querySelector('[data-t]');if(t)t.textContent=countText(COUNT)})}
+function tickTo(n){
+  COUNT=n;if(reduced()||n<=shown){paintCount(n);return}
+  var from=shown,t0=null;clearInterval(cTimer);
+  (function step(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/900);paintCount(Math.round(from+(n-from)*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)})(performance.now?performance.now():0);
+}
+function pullCount(){Auth.stats().then(function(r){if(r&&typeof r.accounts==='number')tickTo(r.accounts)}).catch(function(){})}
+var ANN=[];
+function annKey(a){return a.id+':'+fnv(a.message||'')}
+function drawAnn(){
+  var bar=$('#annBar'),gone=[];try{gone=JSON.parse(store.get('rg-ann-x')||'[]')}catch(e){}
+  var a=ANN.filter(function(x){return gone.indexOf(annKey(x))<0})[0];
+  if(!a){bar.hidden=true;root.style.setProperty('--ann','0px');return}
+  var ok=a.link_url&&/^(https:\/\/|#)/.test(a.link_url),link=ok?'<a href="'+esc(a.link_url)+'"'+(a.link_url.charAt(0)==='#'?'':' target="_blank" rel="noopener"')+'>'+esc(a.link_label||'Read more')+'</a>':'';
+  bar.className='annbar tone-'+(['note','promo','alert'].indexOf(a.tone)>-1?a.tone:'note');
+  bar.innerHTML='<p><span>'+esc(a.message)+'</span>'+link+'</p><button type="button" aria-label="Dismiss announcement" data-annx="'+esc(annKey(a))+'">&times;</button>';
+  bar.hidden=false;root.style.setProperty('--ann',bar.offsetHeight+'px');
+}
+$('#annBar').addEventListener('click',function(e){var b=e.target.closest('[data-annx]');if(!b)return;var gone=[];try{gone=JSON.parse(store.get('rg-ann-x')||'[]')}catch(x){}gone.push(b.dataset.annx);store.set('rg-ann-x',JSON.stringify(gone.slice(-30)));drawAnn()});
+window.addEventListener('resize',function(){if(!$('#annBar').hidden)root.style.setProperty('--ann',$('#annBar').offsetHeight+'px')});
+function pullAnn(){Auth.announcements().then(function(l){ANN=l||[];drawAnn()}).catch(function(){})}
+function livePulls(){pullCount();pullAnn()}
+setInterval(function(){if(!document.hidden)livePulls()},120000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)livePulls()});
+
+/* ============ ADMIN PANEL (owners only; every call is re-checked on the server) ============ */
+var adm={tab:'over',d:{},load:false,edit:null,eann:null,msg:'',confirm:''},rootAd=$('#adminRoot');
+function fdt(v){return v?new Date(v).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}
+function toLocalInput(v){if(!v)return '';var d=new Date(v),p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function fromLocalInput(v){if(!v)return null;var d=new Date(v);return isNaN(d)?null:d.toISOString()}
+function inDays(n){var d=new Date();d.setDate(d.getDate()+n);d.setHours(23,59,0,0);return toLocalInput(d.toISOString())}
+var RULES={signup:'Every verified member',prefs:'After they answer the preference questions',secret:'Only when typed in (secret)'};
+function codeState(c){var n=Date.now();if(!c.active)return ['Off','off'];if(c.expires_at&&Date.parse(c.expires_at)<=n)return ['Expired','off'];if(c.starts_at&&Date.parse(c.starts_at)>n)return ['Scheduled','soon'];if(c.max_claims&&c.claimed>=c.max_claims)return ['Full','off'];return ['Live','on']}
+function loadAdmin(){
+  if(!ME||!ME.admin){renderAdmin();return}
+  var T=adm.tab;adm.load=true;adm.msg='';renderAdmin();
+  var fn={over:'admin_overview',codes:'admin_codes',ann:'admin_announcements',subs:'admin_subscribers'}[T];
+  Auth.rpc(fn).then(function(r){adm.d[T]=r;adm.load=false;renderAdmin()}).catch(function(x){adm.load=false;adm.msg=fixMsg(x)+' If it says a function does not exist, run supabase/admin.sql in Supabase first.';renderAdmin()});
+}
+function admForm(name,fields,extra){return '<form data-aform="'+name+'">'+fields+'<p class="err" role="alert" hidden></p>'+(extra||'')+'</form>'}
+function codesView(){
+  var L=adm.d.codes,e=adm.edit||{code:'',label:'',pct:10,grant_rule:'secret',active:true,starts_at:null,expires_at:null,max_claims:null},isNew=!adm.edit;
+  var list=!L?'':'<ul class="adm-list">'+(L.length?L.map(function(c){var st=codeState(c);return '<li class="adm-row"><div><b>'+esc(c.code)+'<span class="pill '+st[1]+'">'+st[0]+'</span></b><span>'+c.pct+'% off | '+esc(RULES[c.grant_rule]||c.grant_rule)+' | '+(c.expires_at?'ends '+esc(fdt(c.expires_at)):'no expiry')+' | claimed '+c.claimed+(c.max_claims?' of '+c.max_claims:'')+'</span>'+(c.label?'<span>'+esc(c.label)+'</span>':'')+'</div><div class="cta-row"><button class="btn btn-ghost btn-sm" type="button" data-ad="ecode:'+esc(c.code)+'">Edit</button><button class="btn btn-ghost btn-sm" type="button" data-ad="tcode:'+esc(c.code)+'">'+(c.active?'Turn off':'Turn on')+'</button><button class="btn btn-ghost btn-sm warn" type="button" data-ad="dcode:'+esc(c.code)+'">'+(adm.confirm==='dcode:'+c.code?'Press again to delete':'Delete')+'</button></div></li>'}).join(''):'<li class="adm-row"><span>No codes yet.</span></li>')+'</ul>';
+  var form=admForm('code',
+    '<div class="row"><label class="fld"><span>Code (capitals, numbers, - and _)</span><input name="code" value="'+esc(e.code)+'" '+(isNew?'':'readonly ')+'maxlength="24" autocapitalize="characters" required></label>'+
+    '<label class="fld"><span>Percent off</span><input name="pct" type="number" min="1" max="90" value="'+esc(e.pct)+'" required></label></div>'+
+    '<label class="fld"><span>Short label members see</span><input name="label" value="'+esc(e.label||'')+'" maxlength="60" placeholder="Thank you for supporting a small studio"></label>'+
+    '<label class="fld"><span>Who gets it</span><select name="rule">'+Object.keys(RULES).map(function(k){return '<option value="'+k+'"'+(e.grant_rule===k?' selected':'')+'>'+esc(RULES[k])+'</option>'}).join('')+'</select></label>'+
+    '<div class="row"><label class="fld"><span>Starts (optional)</span><input name="starts" type="datetime-local" value="'+esc(toLocalInput(e.starts_at))+'"></label>'+
+    '<label class="fld"><span>Ends (leave empty for no expiry)</span><input name="expires" type="datetime-local" value="'+esc(toLocalInput(e.expires_at))+'"></label></div>'+
+    '<div class="qk"><button class="chip" type="button" data-ad="exp:7">+7 days</button><button class="chip" type="button" data-ad="exp:30">+30 days</button><button class="chip" type="button" data-ad="exp:90">+90 days</button><button class="chip" type="button" data-ad="exp:0">No expiry</button></div>'+
+    '<label class="fld"><span>Limit how many members can claim it (optional)</span><input name="max" type="number" min="1" value="'+esc(e.max_claims||'')+'"></label>'+
+    '<label class="chk"><input type="checkbox" name="active"'+(e.active?' checked':'')+'> Active</label>',
+    '<div class="cta-row"><button class="btn" type="submit">'+(isNew?'Add code':'Save changes')+'</button>'+(isNew?'':'<button class="btn btn-ghost" type="button" data-ad="newcode">Cancel</button>')+'</div>');
+  return '<h2>Discount codes</h2><p class="lede">Members see a code only while it is live, and it disappears from their list when it expires. Make the same coupon in Etsy (Shop Manager, Marketing, Sales and discounts) with the same code, percentage and end date. Etsy decides whether a coupon works at checkout, this site only hands the code out.</p>'+(L?list:'')+'<h3>'+(isNew?'Add a code':'Edit '+esc(e.code))+'</h3>'+form;
+}
+var TONES={note:'Quiet note',promo:'Highlight (terracotta)',alert:'Important (dark red)'};
+function annView(){
+  var L=adm.d.ann,e=adm.eann||{id:null,message:'',link_url:'',link_label:'',tone:'note',starts_at:null,ends_at:null,active:true},isNew=!adm.eann;
+  var now=Date.now();
+  var list=!L?'':'<ul class="adm-list">'+(L.length?L.map(function(a){var live=a.active&&Date.parse(a.starts_at)<=now&&(!a.ends_at||Date.parse(a.ends_at)>now);return '<li class="adm-row"><div><b>'+esc(a.message)+'<span class="pill '+(live?'on':'off')+'">'+(live?'Showing':(a.active?(Date.parse(a.starts_at)>now?'Scheduled':'Ended'):'Off'))+'</span></b><span>'+esc(TONES[a.tone]||a.tone)+(a.ends_at?' | until '+esc(fdt(a.ends_at)):' | no end date')+(a.link_url?' | links to '+esc(a.link_url):'')+'</span></div><div class="cta-row"><button class="btn btn-ghost btn-sm" type="button" data-ad="eann:'+a.id+'">Edit</button><button class="btn btn-ghost btn-sm" type="button" data-ad="tann:'+a.id+'">'+(a.active?'Turn off':'Turn on')+'</button><button class="btn btn-ghost btn-sm warn" type="button" data-ad="dann:'+a.id+'">'+(adm.confirm==='dann:'+a.id?'Press again to delete':'Delete')+'</button></div></li>'}).join(''):'<li class="adm-row"><span>No announcements yet.</span></li>')+'</ul>';
+  var form=admForm('ann',
+    '<label class="fld"><span>Message (up to 240 characters)</span><textarea name="message" rows="2" maxlength="240" required>'+esc(e.message)+'</textarea></label>'+
+    '<div class="row"><label class="fld"><span>Link (optional, https:// or #collection)</span><input name="url" value="'+esc(e.link_url||'')+'" placeholder="https://www.etsy.com/uk/shop/PotterybyRG"></label>'+
+    '<label class="fld"><span>Link words</span><input name="llabel" value="'+esc(e.link_label||'')+'" maxlength="40" placeholder="See the new pieces"></label></div>'+
+    '<label class="fld"><span>Look</span><select name="tone">'+Object.keys(TONES).map(function(k){return '<option value="'+k+'"'+(e.tone===k?' selected':'')+'>'+esc(TONES[k])+'</option>'}).join('')+'</select></label>'+
+    '<div class="row"><label class="fld"><span>Show from (empty means now)</span><input name="starts" type="datetime-local" value="'+esc(toLocalInput(e.starts_at))+'"></label>'+
+    '<label class="fld"><span>Hide after (empty means keep showing)</span><input name="ends" type="datetime-local" value="'+esc(toLocalInput(e.ends_at))+'"></label></div>'+
+    '<div class="qk"><button class="chip" type="button" data-ad="aend:1">+1 day</button><button class="chip" type="button" data-ad="aend:7">+7 days</button><button class="chip" type="button" data-ad="aend:30">+30 days</button><button class="chip" type="button" data-ad="aend:0">No end</button></div>'+
+    '<label class="chk"><input type="checkbox" name="active"'+(e.active?' checked':'')+'> Showing</label>',
+    '<div class="cta-row"><button class="btn" type="submit">'+(isNew?'Post announcement':'Save changes')+'</button>'+(isNew?'':'<button class="btn btn-ghost" type="button" data-ad="newann">Cancel</button>')+'</div>');
+  return '<h2>Announcements</h2><p class="lede">One bar across the top of the whole site. Visitors can close it, and it stays closed for them until you change the message. The newest live announcement shows first.</p>'+(L?list:'')+'<h3>'+(isNew?'New announcement':'Edit announcement')+'</h3>'+form;
+}
+function subsView(){
+  var L=adm.d.subs;if(!L)return '';
+  return '<h2>Update subscribers</h2><p class="lede">Only members who ticked the updates box and verified their email appear here. Send from your own mailbox with everyone in BCC, and say how to unsubscribe (they can switch updates off in their account).</p>'+
+   '<div class="cta-row"><button class="btn btn-sm" type="button" data-ad="copymails">Copy all emails</button><button class="btn btn-ghost btn-sm" type="button" data-ad="csv">Download CSV</button></div><p class="fine">'+L.length+' subscriber'+(L.length===1?'':'s')+'.</p>'+
+   '<div class="sub-wrap"><table class="sub"><thead><tr><th>Name</th><th>Email</th><th>Topics</th><th>Joined</th></tr></thead><tbody>'+(L.length?L.map(function(r){return '<tr><td>'+esc(r.name||'')+'</td><td>'+esc(r.email)+'</td><td>'+esc((r.topics||[]).join(', '))+'</td><td>'+esc(fdt(r.joined))+'</td></tr>'}).join(''):'<tr><td colspan="4">Nobody yet.</td></tr>')+'</tbody></table></div>';
+}
+function overView(){
+  var o=adm.d.over;if(!o)return '';
+  var T=[[o.verified,'Members (verified)'],[o.new7,'Joined this week'],[o.with_prefs,'Answered preferences'],[o.subscribers,'Update subscribers'],[o.claims,'Codes claimed'],[o.accounts,'All sign-ups']];
+  return '<h2>Overview</h2><div class="tiles">'+T.map(function(t){return '<div class="tile"><b>'+(+t[0]||0).toLocaleString('en-GB')+'</b><span>'+t[1]+'</span></div>'}).join('')+'</div><p class="fine">The counter visitors see on the site shows the verified members number, and it updates itself.</p>';
+}
+function renderAdmin(){
+  var h;acct.busy=false;
+  if(!acct.ready)h='<div class="a-card glass"><p class="lede">Loading...</p></div>';
+  else if(!ME)h='<div class="a-card glass"><h2>Admin</h2><p class="lede">Sign in with an admin account to continue.</p><a class="btn" href="#account">Sign in</a></div>';
+  else if(!ME.admin)h='<div class="a-card glass"><h2>Not available</h2><p class="lede">This page is for the studio owners.</p><a class="btn btn-ghost" href="#account">Back to my account</a></div>';
+  else{
+    var T=[['over','Overview'],['codes','Codes'],['ann','Announcements'],['subs','Subscribers']];
+    var tabs='<div class="a-tabs" role="tablist">'+T.map(function(t){return '<button role="tab" type="button" data-ad="tab:'+t[0]+'" aria-selected="'+(adm.tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
+    var b=adm.tab==='over'?overView():adm.tab==='codes'?codesView():adm.tab==='ann'?annView():subsView();
+    h='<div class="a-head"><p class="eyebrow">Studio owners</p><h1>Admin panel</h1></div><div class="a-card glass">'+tabs+(adm.load?'<p class="fine">Loading...</p>':'')+(adm.msg?'<div class="a-warn" role="alert">'+esc(adm.msg)+'</div>':'')+'<div class="a-body">'+b+'</div></div>'}
+  rootAd.innerHTML=h;Array.prototype.forEach.call(rootAd.children,function(c,i){c.style.setProperty('--i',i)});
+}
+function admDone(msg){adm.confirm='';loadAdmin();if(msg)toast(msg)}
+function admFail(f,x){busy(f,false);err(f,fixMsg(x))}
+rootAd.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ad]');if(!b)return;var a=b.dataset.ad,f=b.closest('form');
+  function oops(x){toast(fixMsg(x))}
+  function find(list,key,v){return (list||[]).filter(function(r){return String(r[key])===String(v)})[0]}
+  if(a.indexOf('tab:')===0){adm.tab=a.slice(4);adm.edit=null;adm.eann=null;adm.confirm='';loadAdmin();return}
+  if(a.indexOf('exp:')===0&&f){var n=+a.slice(4);f.elements.expires.value=n?inDays(n):'';return}
+  if(a.indexOf('aend:')===0&&f){var m=+a.slice(5);f.elements.ends.value=m?inDays(m):'';return}
+  if(a==='newcode'){adm.edit=null;renderAdmin();return}
+  if(a==='newann'){adm.eann=null;renderAdmin();return}
+  if(a.indexOf('ecode:')===0){adm.edit=find(adm.d.codes,'code',a.slice(6));renderAdmin();rootAd.querySelector('form').scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});return}
+  if(a.indexOf('eann:')===0){adm.eann=find(adm.d.ann,'id',a.slice(5));renderAdmin();rootAd.querySelector('form').scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});return}
+  if(a.indexOf('tcode:')===0){var c=find(adm.d.codes,'code',a.slice(6));if(c)saveCode({code:c.code,label:c.label,pct:c.pct,grant_rule:c.grant_rule,active:!c.active,starts_at:c.starts_at,expires_at:c.expires_at,max_claims:c.max_claims}).then(function(){admDone(c.active?'Code turned off':'Code turned on')}).catch(oops);return}
+  if(a.indexOf('tann:')===0){var n2=find(adm.d.ann,'id',a.slice(5));if(n2)saveAnn({id:n2.id,message:n2.message,link_url:n2.link_url,link_label:n2.link_label,tone:n2.tone,starts_at:n2.starts_at,ends_at:n2.ends_at,active:!n2.active}).then(function(){admDone(n2.active?'Announcement hidden':'Announcement showing')}).catch(oops);return}
+  if(a.indexOf('dcode:')===0||a.indexOf('dann:')===0){
+    if(adm.confirm!==a){adm.confirm=a;renderAdmin();setTimeout(function(){if(adm.confirm===a){adm.confirm='';renderAdmin()}},6000);return}
+    var p=a.indexOf('dcode:')===0?Auth.rpc('admin_delete_code',{p_code:a.slice(6)}):Auth.rpc('admin_delete_announcement',{p_id:+a.slice(5)});
+    p.then(function(){admDone('Deleted')}).catch(oops);return}
+  if(a==='copymails'){var em=(adm.d.subs||[]).map(function(r){return r.email}).join(', ');try{navigator.clipboard.writeText(em).then(function(){toast('Emails copied. Paste them into BCC.')},function(){toast('Could not copy')})}catch(x){toast('Could not copy')}return}
+  if(a==='csv'){var q=function(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+    var rows=[['Name','Email','Topics','Joined']].concat((adm.d.subs||[]).map(function(r){return [r.name,r.email,(r.topics||[]).join(' '),r.joined]}));
+    var blob=new Blob([rows.map(function(r){return r.map(q).join(',')}).join('\r\n')],{type:'text/csv'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='pottery-by-rg-subscribers.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return}
+});
+function saveCode(c){return Auth.rpc('admin_save_code',{p_code:c.code,p_label:c.label||'',p_pct:c.pct,p_rule:c.grant_rule,p_active:c.active,p_starts:c.starts_at||null,p_expires:c.expires_at||null,p_max:c.max_claims||null})}
+function saveAnn(a){return Auth.rpc('admin_save_announcement',{p_id:a.id||null,p_message:a.message,p_link_url:a.link_url||'',p_link_label:a.link_label||'',p_tone:a.tone,p_starts:a.starts_at||null,p_ends:a.ends_at||null,p_active:a.active})}
+rootAd.addEventListener('submit',function(e){
+  var f=e.target.closest('form[data-aform]');if(!f)return;e.preventDefault();if(acct.busy)return;
+  var d=new FormData(f),k=f.dataset.aform;
+  if(k==='code'){
+    var code=(d.get('code')||'').trim().toUpperCase(),pct=parseInt(d.get('pct'),10),st=fromLocalInput(d.get('starts')),ex=fromLocalInput(d.get('expires')),mx=parseInt(d.get('max'),10)||null;
+    if(!/^[A-Z0-9_-]{3,24}$/.test(code))return err(f,'Use 3 to 24 capitals, numbers, - or _ for the code.');
+    if(!(pct>=1&&pct<=90))return err(f,'Percent off must be between 1 and 90.');
+    if(st&&ex&&Date.parse(ex)<=Date.parse(st))return err(f,'The end must come after the start.');
+    if(ex&&Date.parse(ex)<=Date.now()&&d.get('active'))return err(f,'That end time has already passed. Pick a later one.');
+    busy(f,true);err(f,'');
+    saveCode({code:code,label:(d.get('label')||'').trim(),pct:pct,grant_rule:d.get('rule'),active:!!d.get('active'),starts_at:st,expires_at:ex,max_claims:mx}).then(function(){adm.edit=null;admDone('Code saved')}).catch(function(x){admFail(f,x)});
+  }else if(k==='ann'){
+    var msg=(d.get('message')||'').trim(),url=(d.get('url')||'').trim(),s1=fromLocalInput(d.get('starts')),e1=fromLocalInput(d.get('ends'));
+    if(!msg)return err(f,'Write the message first.');
+    if(url&&!/^(https:\/\/|#)/.test(url))return err(f,'The link must start with https:// or #.');
+    if(s1&&e1&&Date.parse(e1)<=Date.parse(s1))return err(f,'The end must come after the start.');
+    busy(f,true);err(f,'');
+    saveAnn({id:adm.eann?adm.eann.id:null,message:msg,link_url:url,link_label:(d.get('llabel')||'').trim(),tone:d.get('tone'),starts_at:s1,ends_at:e1,active:!!d.get('active')}).then(function(){adm.eann=null;admDone('Announcement saved');pullAnn()}).catch(function(x){admFail(f,x)});
+  }
+});
+
 /* ============ ROUTER: each section is its own page, addressed by #name ============ */
-var PAGES=['home','collection','studio','drops','community','team','account','privacy','terms'],ALIAS={philosophy:'studio',process:'studio'},pages=$$('.page'),curKey=null,nav=$('#nav'),menuBtn=$('#menuBtn');
+var PAGES=['home','collection','studio','drops','community','team','account','admin','privacy','terms'],ALIAS={philosophy:'studio',process:'studio'},pages=$$('.page'),curKey=null,nav=$('#nav'),menuBtn=$('#menuBtn');
 function go(name){if(location.hash.slice(1)!==name)location.hash=name;render()}
 function moveInd(){var a=$('#nav a[aria-current="page"]'),ind=$('.nav-ind');
   if(!a||getComputedStyle(ind).display==='none'){ind.style.opacity=0;return}
@@ -2150,7 +2371,7 @@ function render(){
   curKey=key;
   pages.forEach(function(p){var on=p.dataset.page===name;p.hidden=!on;p.classList.remove('in');
     if(on){Array.prototype.forEach.call(p.children,function(c,i){c.style.setProperty('--i',i)});void p.offsetWidth;p.classList.add('in')}});
-  document.body.dataset.page=name;if(name==='account')renderAccount();
+  document.body.dataset.page=name;if(name==='account')renderAccount();if(name==='admin')loadAdmin();
   var navName=name==='product'?'collection':name;
   $$('#nav a').forEach(function(a){if(a.getAttribute('href')==='#'+navName)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
