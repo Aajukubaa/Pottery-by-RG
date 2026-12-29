@@ -774,11 +774,56 @@ table.sub{width:100%;border-collapse:collapse;font-size:.88rem}
 .sub th,.sub td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
 .redeem{display:flex;gap:.6rem;align-items:flex-end;flex-wrap:wrap;margin-top:1rem}
 .redeem .fld{flex:1 1 12rem;margin:0}
+
+/* ---- avatar, profile, welcome steps, tour ---- */
+.av{--s:48px;width:var(--s);height:var(--s);border-radius:50%;display:inline-grid;place-items:center;flex:none;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--a1),var(--a2));color:var(--at);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 6px 16px rgba(40,25,10,.18)}
+.av b{position:relative;z-index:1;font:400 calc(var(--s)*.46)/1 var(--f-display)}
+.av.m-speck{background-image:radial-gradient(circle at 22% 28%,rgba(0,0,0,.34) 0 1.6px,transparent 2.4px),radial-gradient(circle at 74% 20%,rgba(255,255,255,.4) 0 1.4px,transparent 2.2px),radial-gradient(circle at 82% 68%,rgba(0,0,0,.3) 0 1.8px,transparent 2.6px),radial-gradient(circle at 30% 80%,rgba(255,255,255,.35) 0 1.5px,transparent 2.3px),radial-gradient(circle at 56% 52%,rgba(0,0,0,.22) 0 1.2px,transparent 2px),linear-gradient(145deg,var(--a1),var(--a2))}
+.av.m-ring::after{content:"";position:absolute;inset:11%;border-radius:50%;box-shadow:inset 0 0 0 calc(var(--s)*.035) rgba(255,255,255,.55)}
+.av.m-drip::before{content:"";position:absolute;left:0;right:0;top:0;height:44%;background:rgba(0,0,0,.24);border-radius:0 0 55% 45%/0 0 100% 90%}
+.a-head.ph{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.a-head.ph h1{margin:.15rem 0 .4rem}
+.av-edit{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin:.6rem 0 1.2rem}
+.av-sw,.av-ms{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}
+.sw{all:unset;cursor:pointer;width:2rem;height:2rem;border-radius:50%;background:linear-gradient(145deg,var(--a1),var(--a2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.sw[aria-pressed=true]{outline:3px solid var(--terra);outline-offset:2px}
+.sw:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#keptBtn svg{width:1.25rem;height:1.25rem}
+.ob{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(30,20,12,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ob[hidden]{display:none}
+.ob-card{width:min(34rem,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:28px;padding:1.3rem 1.5rem 1.2rem;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 30px 80px rgba(30,18,8,.4);animation:obin .45s var(--out)}
+@keyframes obin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ob-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.5rem}
+.ob-prog{font-size:.82rem;color:var(--ink-2);letter-spacing:.04em}
+.ob-dots{display:flex;gap:.3rem;margin-top:.35rem}.ob-dots i{width:1.8rem;height:.28rem;border-radius:99px;background:var(--line)}.ob-dots i.on{background:var(--terra)}
+.ob-skip{all:unset;cursor:pointer;font-size:.86rem;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding:.3rem .2rem}
+.ob-skip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ob-card h2{font-size:clamp(1.6rem,4vw,2.1rem);margin:.3rem 0 .5rem}
+.ob-card h3{font:400 1.05rem var(--f-display);margin:1.1rem 0 .5rem}
+.ob-card .lede{margin:0 0 .4rem;font-size:1rem}
+.ob-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.9rem}
+.ob-list li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:start}
+.ob-list svg{width:2.4rem;height:2.4rem;padding:.55rem;border-radius:50%;background:color-mix(in srgb,var(--terra) 16%,transparent);color:var(--terra-text)}
+.ob-list b{display:block;font-weight:600}.ob-list span{font-size:.9rem;color:var(--ink-2)}
+.ob-foot{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.tour{position:fixed;inset:0;z-index:130;pointer-events:none}
+.tour[hidden]{display:none}
+.tour-ring{position:fixed;border-radius:999px;box-shadow:0 0 0 3px var(--terra),0 0 0 7px color-mix(in srgb,var(--terra) 28%,transparent);transition:left .35s,top .35s,width .35s,height .35s}
+.tour-dim{position:fixed;inset:0;background:rgba(24,15,8,.34)}
+.tour-card{pointer-events:auto;position:fixed;width:min(20rem,calc(100vw - 24px));padding:1rem 1.1rem;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 20px 50px rgba(30,18,8,.35);border:1px solid var(--line)}
+.tour-card.bottom{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto}
+.tour-card h3{font:400 1.2rem var(--f-display);margin:.1rem 0 .35rem}.tour-card p{margin:0 0 .8rem;font-size:.92rem;color:var(--ink-2)}
+.tour-card .prog{font-size:.78rem;color:var(--ink-2);letter-spacing:.04em}
+.tour-card .row{display:flex;flex-wrap:wrap;gap:.5rem}
+.dock.tour .dockbar{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.ob-card{animation:none}.tour-ring{transition:none}}
 </style>
 </head>
 <body>
 
 <div class="annbar" id="annBar" role="region" aria-label="Announcement" hidden></div>
+<div class="ob" id="ob" role="dialog" aria-modal="true" aria-labelledby="obT" hidden><div class="ob-card" id="obCard"></div></div>
+<div class="tour" id="tour" hidden><div class="tour-dim" id="tourDim"></div><div class="tour-ring" id="tourRing"></div><div class="tour-card" id="tourCard" role="dialog" aria-labelledby="tourT" tabindex="-1"></div></div>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .22  0 0 0 0 .15  0 0 0 0 .1  0 0 0 1.1 -.38"/></filter></svg>
 <header class="dock" id="dock"><div class="dockbar glass">
@@ -787,6 +832,7 @@ table.sub{width:100%;border-collapse:collapse;font-size:.88rem}
 <div class="bar-end">
 <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
 <button class="icon-btn" id="acctBtn" type="button" aria-label="Sign in or create an account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.8 3.5-6 7-6s6.4 2.2 7 6"/></svg><span class="dot" id="acctDot"></span></button>
+<button class="icon-btn" id="keptBtn" type="button" aria-label="Saved pieces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg><span class="badge" id="keptBadge">0</span></button>
 <button class="icon-btn" id="cartBtn" type="button" aria-label="Shortlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartBadge">0</span></button>
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></div></header>
@@ -1416,7 +1462,8 @@ var byN={},CUR='£',CAT={state:'loading',at:0,sample:false};
 var CATS=['All'];   /* rebuilt from the Etsy listings every time the catalogue loads */
 var state={cat:'All',fam:null,sort:'studio',kept:false,shown:12};
 var keptSet={},pendingKept=[],pendingCart=[];try{pendingKept=JSON.parse(store.get('rg-kept')||'[]').map(Number)}catch(e){}
-function saveKept(){store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));if(typeof keepChanged==='function')keepChanged()}
+function drawKeptBadge(){var n=Object.keys(keptSet).length,b=$('#keptBadge');if(!b)return;b.textContent=n;b.classList.toggle('on',n>0)}
+function saveKept(){store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));drawKeptBadge();if(typeof keepChanged==='function')keepChanged()}
 function keptCount(){return Object.keys(keptSet).length}
 var cart=[];try{pendingCart=JSON.parse(store.get('rg-cart')||'[]').map(Number)}catch(e){}   /* restored once the listings are known, so a slow feed never wipes a shortlist */
 function inCart(n){return cart.indexOf(n)>-1}
@@ -1869,6 +1916,7 @@ var GOALS=['Something for myself','A gift for someone','For my home','Building a
 var BUDGETS=[['u25','Under £25',25],['u50','Up to £50',50],['u100','Up to £100',100],['any','No limit',1e9]];
 var SEASONS=['Lunar New Year','Mother’s Day','Diwali'];
 var TOPICS=[['drops','New one-of-a-kind drops','When a fresh batch goes live on Etsy.'],['restock','Restock alerts','When a style you looked at comes back.'],['seasonal','Seasonal collection previews','A first look before each seasonal drop.'],['journal','Studio journal updates','Occasional notes from the studio. No more than monthly.']];
+var VIBES=['Earthy & raw','Soft & minimal','Textured & organic','Gift ideas'];
 var KINDN_DEFAULT=['Bowls','Diya bowls','Trinket dishes','Plates & palettes','Bud vases','Cups & pourers','Platters'];
 function kindsList(){return CATS.length>1?CATS.slice(1):KINDN_DEFAULT}
 var FAMN=FAMS.map(function(f){return f[0]});
@@ -1907,7 +1955,7 @@ function fixMsg(e){var m=(e&&e.message)||'Something went wrong. Please try again
 var Local=(function(){
   var resets={};
   function load(){var e=store.get('rg-session'),u=e&&users()[e];if(!u){ME=null;return}
-    ME={email:u.email,name:u.name,created:u.created,verified:u.verified!==false,prefs:u.prefs||{},emailPrefs:u.emailPrefs||blankEmail(),keep:u.keep||[],codes:u.codes||[],onboarded:u.onboarded!==false,providers:['email'],local:true}}
+    ME={email:u.email,name:u.name,created:u.created,verified:u.verified!==false,prefs:u.prefs||{},emailPrefs:u.emailPrefs||blankEmail(),keep:u.keep||[],codes:u.codes||[],onboarded:u.onboarded!==false,providers:['email'],local:true,ui:u.ui||{}}}
   function put(patch){var all=users(),u=all[ME.email];Object.keys(patch).forEach(function(k){u[k]=patch[k]});saveUsers(all);load()}
   function find(em){return users()[(em||'').trim().toLowerCase()]}
   return {
@@ -1932,6 +1980,7 @@ var Local=(function(){
       var s=newSalt();return hashPw(s,d.password).then(function(h){var all=users();all[u.email].salt=s;all[u.email].hash=h;saveUsers(all);delete resets[u.email]})},
     changePassword:function(o,n){var u=find(ME.email);return hashPw(u.salt,o).then(function(h){if(h!==u.hash)throw fail('Current password is not right.');var s=newSalt();return hashPw(s,n).then(function(h2){var all=users();all[u.email].salt=s;all[u.email].hash=h2;saveUsers(all)})})},
     save:function(){put({name:ME.name,prefs:ME.prefs,emailPrefs:ME.emailPrefs,keep:ME.keep,onboarded:ME.onboarded});return Promise.resolve()},
+    saveUi:function(){var ui=ME.ui;put({ui:ui});return Promise.resolve()},
     claim:function(c){if(!CODES[c])return Promise.reject(fail('That code is not valid, or it has expired.'));if(ME.codes.indexOf(c)<0){var all=users();all[ME.email].codes.push(c);saveUsers(all);load()}return Promise.resolve()},
     remove:function(){var all=users();delete all[ME.email];saveUsers(all);store.set('rg-session','');ME=null;return Promise.resolve()},
     /* passkeys: real WebAuthn on this device. The check runs in the browser, so it is a preview of the flow, not a security boundary. */
@@ -1964,7 +2013,7 @@ var SB=(function(){
         var row=x[0].data,codes=((x[1].data)||[]).map(function(c){return c.code});
         row=row||{};
         ME={id:u.id,email:u.email,name:row.name||(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'',created:Date.parse(u.created_at)||Date.now(),verified:!!u.email_confirmed_at,
-          prefs:row.prefs||{},emailPrefs:row.email_prefs&&row.email_prefs.topics?row.email_prefs:blankEmail(),keep:row.keep||[],codes:codes,onboarded:!!row.onboarded,providers:(u.app_metadata&&u.app_metadata.providers)||['email']};
+          prefs:row.prefs||{},emailPrefs:row.email_prefs&&row.email_prefs.topics?row.email_prefs:blankEmail(),keep:row.keep||[],codes:codes,onboarded:!!row.onboarded,providers:(u.app_metadata&&u.app_metadata.providers)||['email'],ui:(u.user_metadata&&u.user_metadata.rg)||{}};
         return Promise.all([sb.rpc('is_admin').then(function(r){return !r.error&&r.data===true},function(){return false}),loadCodes()]).then(function(r){ME.admin=r[0];
           if(!r[1]&&ME.verified&&ME.codes.indexOf('WELCOME10')<0)return sb.rpc('claim_code',{p_code:'WELCOME10'}).then(function(){ME.codes.push('WELCOME10')},function(){})});
       })})}
@@ -1992,6 +2041,7 @@ var SB=(function(){
     changePassword:function(o,n){return sb.auth.signInWithPassword({email:ME.email,password:o}).then(function(r){if(r.error)throw fail('Current password is not right.');return sb.auth.updateUser({password:n})}).then(throwIf)},
     save:function(){return sb.from('profiles').upsert({id:ME.id,name:ME.name,prefs:ME.prefs,email_prefs:ME.emailPrefs,keep:ME.keep,onboarded:ME.onboarded,updated_at:new Date().toISOString()}).then(throwIf)},
     claim:function(c){return sb.rpc('claim_code',{p_code:c}).then(throwIf).then(loadCodes).then(function(){})},
+    saveUi:function(){return sb.auth.updateUser({data:{rg:ME.ui||{}}}).then(throwIf)},
     stats:function(){return sb.rpc('public_stats').then(function(r){return r.error?null:r.data})},
     announcements:function(){return sb.rpc('active_announcements').then(function(r){return r.error?[]:(r.data||[])})},
     rpc:function(n,a){return sb.rpc(n,a||{}).then(throwIf).then(function(r){return r.data})},
@@ -2005,9 +2055,9 @@ var SB=(function(){
 var Auth=CONFIG.auth.provider==='supabase'?SB:Local;
 function remote(){return Auth.name==='supabase'}
 function persist(){return Auth.save().catch(function(e){toast('Could not save: '+fixMsg(e))})}
-function afterAuthChange(){syncPersonal();if(location.hash==='#account')renderAccount();if(location.hash==='#admin'){adm.d={};loadAdmin()}pullKeep()}
+function afterAuthChange(){syncPersonal();maybeOnboard();if(location.hash==='#account')renderAccount();if(location.hash==='#admin'){adm.d={};loadAdmin()}pullKeep()}
 function keepChanged(){if(!ME)return;ME.keep=Object.keys(keptSet).map(Number);persist()}
-function pullKeep(){if(!ME||!ME.keep||!ME.keep.length)return;var add=false;ME.keep.forEach(function(n){if(byN[n]&&!keptSet[n]){keptSet[n]=1;add=true}});if(add){store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));drawChips();drawGrid()}}
+function pullKeep(){if(!ME||!ME.keep||!ME.keep.length)return;var add=false;ME.keep.forEach(function(n){if(byN[n]&&!keptSet[n]){keptSet[n]=1;add=true}});if(add){store.set('rg-kept',JSON.stringify(Object.keys(keptSet).map(Number)));drawChips();drawGrid()}drawKeptBadge()}
 
 /* ---- studio codes: shown in the shortlist to copy. They are entered on Etsy, never applied here, because this site is not a checkout ---- */
 var promo='';
@@ -2056,9 +2106,10 @@ function qHTML(p,ep){p=p||{};
   return '<fieldset class="q"><legend>What brings you here?</legend><div class="opts">'+opts('goal','radio',GOALS,[p.goal||''])+'</div></fieldset>'+
   '<fieldset class="q"><legend>Which pieces do you look at first?</legend><div class="opts">'+opts('kinds','checkbox',kindsList(),p.kinds||[])+'</div></fieldset>'+
   '<fieldset class="q"><legend>Glazes you reach for</legend><div class="opts">'+opts('fams','checkbox',FAMN,p.fams||[])+'</div></fieldset>'+
+  '<fieldset class="q"><legend>The feel you like</legend><div class="opts">'+opts('vibe','checkbox',VIBES,p.vibe||[])+'</div></fieldset>'+
   '<fieldset class="q"><legend>A comfortable price per piece</legend><div class="opts">'+opts('budget','radio',BUDGETS,[p.budget||''])+'</div></fieldset>'+mailHTML(ep)}
 function readQ(form){var f=new FormData(form),on=!!f.get('mailon'),old=(ME&&ME.emailPrefs)||blankEmail(),tp=on?f.getAll('topics'):[];
-  return {prefs:{goal:f.get('goal')||'',kinds:f.getAll('kinds'),fams:f.getAll('fams'),budget:f.get('budget')||''},
+  return {prefs:{goal:f.get('goal')||'',kinds:f.getAll('kinds'),fams:f.getAll('fams'),vibe:f.getAll('vibe'),budget:f.get('budget')||''},
     emailPrefs:{on:on&&tp.length>0,topics:tp,seasons:tp.indexOf('seasonal')>-1?f.getAll('seasons'):[],at:(on&&tp.length)?(old.at||new Date().toISOString()):null}}}
 function err(form,m){var s=form.querySelector('.err');if(s){s.textContent=m;s.hidden=!m}}
 function busy(f,on){acct.busy=on;Array.prototype.forEach.call(f.querySelectorAll('button[type=submit]'),function(b){b.disabled=on;b.classList.toggle('wait',on)})}
@@ -2101,12 +2152,19 @@ function pkBlock(){
    '<button class="btn btn-sm" type="button" data-act="pkadd">Add a passkey</button>';
 }
 function verifyBanner(u){return u.verified===false?'<div class="a-warn" role="status">Your email is not verified yet. <button class="linkish" type="button" data-act="resend">Send the link again</button></div>':''}
+var AVC={clay:['#c9784f','#8a4a2c','#fff','Clay'],ash:['#c4bdae','#8d8678','#2b2926','Ash'],celadon:['#b5c9b0','#7a9577','#22301f','Celadon'],slate:['#6f8290','#3f4e58','#fff','Slate'],ochre:['#dcae55','#a8782a','#2b2200','Ochre'],iron:['#6b5a50','#2e2623','#f4eadb','Iron'],oat:['#eadfc8','#c9b48e','#3a2f1c','Oat'],rose:['#dba296','#a8645a','#3a1d18','Rose']};
+var AVM=[['plain','Plain'],['speck','Speckle'],['ring','Ringed'],['drip','Dipped']];
+function avDefault(u){var k=Object.keys(AVC),h=0,t=(u.email||u.name||'x');for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return k[h%k.length]}
+function avatar(u,size){var a=(u.ui&&u.ui.avatar)||{},c=AVC[a.c]?a.c:avDefault(u),m=AVM.some(function(x){return x[0]===a.m})?a.m:'speck',t=Array.from((u.name||u.email||'?').trim())[0]||'?',v=AVC[c];
+  return '<span class="av m-'+m+'" style="--a1:'+v[0]+';--a2:'+v[1]+';--at:'+v[2]+';--s:'+size+'px" role="img" aria-label="Your avatar"><b>'+esc(t.toUpperCase())+'</b></span>'}
+function avatarEditor(u){var a=(u.ui&&u.ui.avatar)||{},cc=AVC[a.c]?a.c:avDefault(u),mm=AVM.some(function(x){return x[0]===a.m})?a.m:'speck';
+  return '<h3>Your avatar</h3><div class="av-edit">'+avatar(u,88)+'<div><div class="av-sw" role="group" aria-label="Glaze colour">'+Object.keys(AVC).map(function(k){return '<button class="sw" type="button" style="--a1:'+AVC[k][0]+';--a2:'+AVC[k][1]+'" data-act="av:c:'+k+'" aria-pressed="'+(k===cc)+'" aria-label="'+AVC[k][3]+'"></button>'}).join('')+'</div><div class="av-ms" role="group" aria-label="Pattern">'+AVM.map(function(x){return '<button class="chip" type="button" data-act="av:m:'+x[0]+'" aria-pressed="'+(x[0]===mm)+'">'+x[1]+'</button>'}).join('')+'</div></div></div><p class="fine">Made from your first letter, in a glaze of your choice. It stays with your account.</p>'}
 function portalView(u){
   var T=[['home','Overview'],['prefs','Preferences'],['codes','Saved codes'],['me','Profile']];
   var tabs='<div class="a-tabs" role="tablist">'+T.map(function(t){return '<button role="tab" type="button" data-act="p:'+t[0]+'" aria-selected="'+(acct.ptab===t[0])+'">'+t[1]+(t[0]==='codes'?'<small>'+u.codes.length+'</small>':'')+'</button>'}).join('')+'</div>';
   var b='';
   if(acct.ptab==='home'){
-    b='<h2>Hello, '+esc(firstName(u))+'</h2>'+(u.verified!==false&&!(u.emailPrefs&&u.emailPrefs.on)?'<div class="a-warn" role="status">Secret studio codes are sent to people who switch on updates. <button class="linkish" type="button" data-act="p:prefs">Choose updates</button></div>':'')+'<p class="lede">Member since '+esc(new Date(u.created).toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'. '+(hasPrefs(u)?'Here are four pieces chosen from your preferences.':'Tell the shop what you like and it will sort the collection for you.')+'</p>'+
+    b='<h2>Hello, '+esc(firstName(u))+'</h2>'+(u.verified!==false&&!(u.emailPrefs&&u.emailPrefs.on)?'<div class="a-warn" role="status">Secret studio codes are sent to people who switch on updates. <button class="linkish" type="button" data-act="p:prefs">Choose updates</button></div>':'')+'<div class="tiles"><div class="tile"><b>'+keptCount()+'</b><span>Pieces kept</span></div><div class="tile"><b>'+u.codes.filter(codeLive).length+'</b><span>Live studio codes</span></div><div class="tile"><b>'+(u.emailPrefs&&u.emailPrefs.on?'On':'Off')+'</b><span>Studio updates</span></div></div><p class="lede">Member since '+esc(new Date(u.created).toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'. '+(hasPrefs(u)?'Here are four pieces chosen from your preferences.':'Tell the shop what you like and it will sort the collection for you.')+'</p>'+
       (hasPrefs(u)?'<ul class="grid pick">'+picks().map(card).join('')+'</ul><div class="cta-row"><button class="btn" type="button" data-act="seeforyou">See the whole collection, sorted for you</button></div>':'<div class="cta-row"><button class="btn" type="button" data-act="p:prefs">Set my preferences</button></div>')+
       '<p class="fine sync">'+(remote()?'Synced to your account across devices.':'Saved on this device only (preview).')+'</p>';
   }else if(acct.ptab==='prefs'){
@@ -2117,12 +2175,13 @@ function portalView(u){
       (u.verified===false?'':'<form class="redeem" data-form="redeem"><label class="fld"><span>Got a secret code from a studio email?</span><input name="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="24" placeholder="Enter it here" required></label><button class="btn btn-sm" type="submit">Add code</button><p class="err" role="alert" hidden></p></form>');
   }else{
     var social=(u.providers||[]).filter(function(p){return p!=='email'});
-    b='<h2>Profile</h2>'+verifyBanner(u)+'<form data-form="name" class="inl">'+fld('Name','name','text','name','required value="'+esc(u.name)+'"')+'<button class="btn btn-sm" type="submit">Save name</button><p class="err" role="alert" hidden></p></form><p class="meta">Email: '+esc(u.email)+(social.length?' | signs in with '+esc(social.join(', ')):'')+'</p>'+
+    b='<h2>Profile</h2>'+verifyBanner(u)+avatarEditor(u)+'<form data-form="name" class="inl">'+fld('Name','name','text','name','required value="'+esc(u.name)+'"')+'<button class="btn btn-sm" type="submit">Save name</button><p class="err" role="alert" hidden></p></form><p class="meta">Email: '+esc(u.email)+(social.length?' | signs in with '+esc(social.join(', ')):'')+'</p>'+
       (social.length&&(u.providers||[]).indexOf('email')<0?'':'<form data-form="pw"><h3>Change password</h3>'+pwFld('Current password','old','current-password')+pwFld('New password','pw','new-password')+'<p class="err" role="alert" hidden></p><button class="btn btn-sm" type="submit">Change password</button></form>')+
       pkBlock()+
+      '<h3>Welcome tour</h3><p class="fine">Replay the short welcome and the tour of the main buttons.</p><button class="btn btn-ghost btn-sm" type="button" data-act="replayob">Show the welcome again</button>'+
       '<div class="danger"><button class="btn btn-ghost" type="button" data-act="signout">Sign out</button><button class="btn btn-ghost warn" type="button" data-act="del">'+(acct.confirmDel?'Press again to delete this account':'Delete account')+'</button></div>';
   }
-  return '<div class="a-head"><p class="eyebrow">Your account</p><h1>'+esc(u.name||u.email)+'</h1>'+(u.admin?'<a class="btn btn-sm" href="#admin">Open the admin panel</a>':'')+'</div>'+notice()+'<div class="a-card glass">'+tabs+'<div class="a-body">'+b+'</div></div>';
+  return '<div class="a-head ph">'+avatar(u,76)+'<div><p class="eyebrow">Your account</p><h1>'+esc(u.name||u.email)+'</h1>'+(u.admin?'<a class="btn btn-sm" href="#admin">Open the admin panel</a>':'')+'</div></div>'+notice()+'<div class="a-card glass">'+tabs+'<div class="a-body">'+b+'</div></div>';
 }
 function renderAccount(){
   var u=cur(),h;acct.busy=false;
@@ -2137,7 +2196,7 @@ function renderAccount(){
   else if(acct.view==='reset')h=resetView();
   else h=authView();
   if(!u&&acct.ready&&!acct.draft)h=countPill()+h;
-  rootA.innerHTML=h;Array.prototype.forEach.call(rootA.children,function(c,i){c.style.setProperty('--i',i)});
+  rootA.innerHTML=h;Array.prototype.forEach.call(rootA.children,function(c,i){c.style.setProperty('--i',i)});maybeOnboard();
   if(u&&acct.ready&&acct.ptab==='me'&&acct.pk===null&&passkeysSupported()&&u.verified!==false)Auth.pkList().then(function(l){acct.pk=l;if(acct.ptab==='me')renderAccount()}).catch(function(){acct.pk=[];renderAccount()});
 }
 function go2(view){acct.view=view;renderAccount()}
@@ -2205,11 +2264,95 @@ rootA.addEventListener('click',function(e){
   else if(a==='del'){if(!acct.confirmDel){acct.confirmDel=true;setTimeout(function(){acct.confirmDel=false},6000)}else{Auth.remove().then(function(){promo='';state.sort='studio';$('#sort').value='studio';acct.confirmDel=false;acct.pk=null;syncPersonal();renderAccount();toast('Account deleted')}).catch(oops);return}}
   else if(a.indexOf('copy:')===0){var c=a.slice(5);try{navigator.clipboard.writeText(c).then(function(){toast(c+' copied')},function(){toast('Code: '+c)})}catch(x){toast('Code: '+c)}return}
   else if(a.indexOf('use:')===0){copyCode(a.slice(4));return}
+  else if(a.indexOf('av:')===0){var pp=a.split(':');ME.ui=ME.ui||{};var av=ME.ui.avatar||{};av[pp[1]]=pp[2];ME.ui.avatar=av;Auth.saveUi().catch(oops)}
+  else if(a==='replayob'){openOnboarding(true);return}
   else if(a==='seeforyou'){state.sort='foryou';$('#sort').value='foryou';state.cat='All';state.fam=null;state.kept=false;drawGrid();go('collection');return}
   renderAccount();
 });
 $('#acctBtn').addEventListener('click',function(){go('account')});
-Auth.init().catch(function(x){if(remote()){Auth=Local;return Local.init().then(function(){toast('Account service unavailable. Using preview accounts.')})}}).then(function(){acct.ready=true;syncPersonal();pullKeep();livePulls();if(location.hash==='#account')renderAccount();if(location.hash==='#admin')loadAdmin()});
+Auth.init().catch(function(x){if(remote()){Auth=Local;return Local.init().then(function(){toast('Account service unavailable. Using preview accounts.')})}}).then(function(){acct.ready=true;syncPersonal();pullKeep();livePulls();maybeOnboard();if(location.hash==='#account')renderAccount();if(location.hash==='#admin')loadAdmin()});
+
+
+/* ============ WELCOME STEPS + TOUR (shown once per member; flags live in the account) ============ */
+var OB={open:false,wait:false,step:0,sel:{kinds:[],vibe:[],mail:false},last:null},TOUR={on:false,i:0,list:[]};
+var TSTEPS=[{sel:'#keptBtn',t:'Saved pieces',p:'Press Keep on any piece and it waits here. Every piece is made once, so this is how you find your way back to it.'},{sel:'#cartBtn',t:'Your shortlist',p:'Pieces you are thinking of buying collect here. Each one has a button that takes you to its Etsy listing to check out.'},{sel:'#acctBtn',t:'Your profile',p:'Your preferences, studio codes, avatar and email choices live here.'}];
+function obKey(){return 'rg-ob-'+(ME&&(ME.id||ME.email))}
+function obSeen(){return !ME||!!(ME.ui&&ME.ui.ob&&ME.ui.ob.done)||store.get(obKey())==='1'}
+function markOb(){ME.ui=ME.ui||{};ME.ui.ob={done:true,tour:true,at:new Date().toISOString()};store.set(obKey(),'1');return Auth.saveUi().catch(function(){})}
+function maybeOnboard(){
+  if(OB.open||OB.wait||TOUR.on||!acct.ready||!ME||ME.verified===false||obSeen())return;
+  if(!ME.onboarded&&!acct.skipQ)return;if(acct.view==='newpw')return;
+  OB.wait=true;setTimeout(function(){OB.wait=false;if(!OB.open&&!TOUR.on&&ME&&!obSeen())openOnboarding(false)},800)}
+function obName(){var n=ME&&(ME.name||'').trim();return n?n.split(/\s+/)[0]:''}
+var OBI={a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>',b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>',c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9zM16 8h.01"/></svg>'};
+function openOnboarding(replay){
+  if(!ME||OB.open)return;
+  var p=ME.prefs||{};OB.open=true;OB.step=0;OB.last=document.activeElement;
+  OB.sel={kinds:(p.kinds||[]).slice(),vibe:(p.vibe||[]).slice(),mail:!!(ME.emailPrefs&&ME.emailPrefs.on)};
+  $('#ob').hidden=false;document.body.style.overflow='hidden';drawOb();document.addEventListener('keydown',obKeys,true)}
+function drawOb(){
+  var c=$('#obCard'),n=obName(),st=OB.step,h='';
+  var top='<div class="ob-top"><div><div class="ob-prog">Step '+(st+1)+' of 3</div><div class="ob-dots" aria-hidden="true">'+[0,1,2].map(function(i){return '<i'+(i<=st?' class="on"':'')+'></i>'}).join('')+'</div></div><button class="ob-skip" type="button" data-ob="skip">Skip for now</button></div>';
+  if(st===0){
+    h=top+'<h2 id="obT">'+(n?'Welcome, '+esc(n):'Welcome')+'</h2><p class="lede">Your account is ready. Here is what it gives you.</p><ul class="ob-list"><li>'+OBI.a+'<div><b>Keep the pieces you love</b><span>Each one is made once. Save your favourites and come back before they find a home.</span></div></li><li>'+OBI.b+'<div><b>Hear about small-batch drops</b><span>If you want to. You choose which kinds of email, and you can stop any time.</span></div></li><li>'+OBI.c+'<div><b>Keep your details together</b><span>Preferences and studio codes stay with your account on any device. Orders are placed and tracked on Etsy.</span></div></li></ul><div class="ob-foot"><button class="btn" type="button" data-ob="next" id="obMain">Personalize my experience</button></div>'}
+  else if(st===1){
+    h=top+'<h2 id="obT">What do you like to look at?</h2><p class="lede">Optional. It only changes the order of the collection for you.</p><h3>Pieces</h3><div class="opts">'+opts('ob-kinds','checkbox',kindsList(),OB.sel.kinds)+'</div><h3>The feel you like</h3><div class="opts">'+opts('ob-vibe','checkbox',VIBES,OB.sel.vibe)+'</div><div class="ob-foot"><button class="btn" type="button" data-ob="next" id="obMain">Continue</button><button class="btn btn-ghost" type="button" data-ob="next">Skip</button></div>'}
+  else{
+    h=top+'<h2 id="obT">Stay in the loop</h2><p class="lede">Drops are small and can sell quickly. Want a heads-up?</p><label class="opt news" style="display:block;margin:.8rem 0 .3rem"><input type="checkbox" name="ob-mail"'+(OB.sel.mail?' checked':'')+'><span>Email me when new pieces drop or come back in stock</span></label><p class="fine">Off unless you switch it on. Only those two kinds of email, and you can change it in your account whenever you like.</p><p class="lede" style="margin-top:1rem">You are all set'+(n?', '+esc(n):'')+'. Take your time. Everything here was made slowly.</p><div class="ob-foot"><button class="btn" type="button" data-ob="tour" id="obMain">Show me around</button><button class="btn btn-ghost" type="button" data-ob="own">Explore on my own</button></div>'}
+  c.innerHTML=h;var m=$('#obMain');if(m)m.focus({preventScroll:true});c.scrollTop=0}
+function obCollect(){var c=$('#obCard');
+  if(OB.step===1){OB.sel.kinds=$$('input[name=ob-kinds]:checked',c).map(function(i){return i.value});OB.sel.vibe=$$('input[name=ob-vibe]:checked',c).map(function(i){return i.value})}
+  if(OB.step===2){var m=c.querySelector('input[name=ob-mail]');if(m)OB.sel.mail=m.checked}}
+function closeOb(restore){OB.open=false;$('#ob').hidden=true;document.body.style.overflow='';document.removeEventListener('keydown',obKeys,true);if(restore&&OB.last&&OB.last.focus&&document.contains(OB.last))OB.last.focus()}
+function obApply(){
+  ME.prefs=ME.prefs||{};
+  if(OB.sel.kinds.length)ME.prefs.kinds=OB.sel.kinds;if(OB.sel.vibe.length)ME.prefs.vibe=OB.sel.vibe;
+  var ep=ME.emailPrefs||blankEmail();
+  if(OB.sel.mail&&!ep.on)ME.emailPrefs={on:true,topics:['drops','restock'],seasons:[],at:new Date().toISOString()};
+  if(!OB.sel.mail&&ep.on&&OB.replay)ME.emailPrefs=blankEmail();
+  return Auth.save().then(function(){return hasPrefs(ME)?Auth.claim('FORYOU5').catch(function(){}):null}).then(function(){syncPersonal();if(location.hash==='#account')renderAccount()}).catch(function(x){toast('Could not save: '+fixMsg(x))})}
+function obKeys(e){
+  if(!OB.open)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();obSkip();return}
+  if(e.key==='Tab'){var f=$$('button,input,a[href]',$('#obCard')).filter(function(x){return !x.disabled&&x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!$('#obCard').contains(document.activeElement)){e.preventDefault();a.focus()}}}
+function obSkip(){closeOb(true);markOb();toast('Skipped. You can replay the welcome from your profile.')}
+$('#obCard').addEventListener('click',function(e){var b=e.target.closest('[data-ob]');if(!b)return;var a=b.dataset.ob;obCollect();
+  if(a==='next'){OB.step=Math.min(2,OB.step+1);drawOb()}
+  else if(a==='skip')obSkip();
+  else if(a==='own'){closeOb(true);obApply().then(markOb)}
+  else if(a==='tour'){closeOb(false);obApply();startTour()}});
+function tourList(){return TSTEPS.filter(function(s){return document.querySelector(s.sel)})}
+function startTour(){
+  TOUR.list=tourList();TOUR.i=0;if(!TOUR.list.length){markOb();return}
+  window.scrollTo(0,0);nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+  TOUR.on=true;$('#dock').classList.add('tour');$('#dock').classList.remove('faded');$('#tour').hidden=false;
+  document.addEventListener('keydown',tourKeys,true);window.addEventListener('resize',placeTour);window.addEventListener('scroll',placeTour,{passive:true});
+  setTimeout(drawTour,60)}
+function drawTour(){
+  var L=TOUR.list,i=TOUR.i,s=L[i],c=$('#tourCard'),last=i===L.length-1;
+  if(!document.querySelector(s.sel)){if(i<L.length-1){TOUR.i++;return drawTour()}return endTour()}
+  c.innerHTML='<div class="prog">Step '+(i+1)+' of '+L.length+'</div><h3 id="tourT">'+esc(s.t)+'</h3><p>'+esc(s.p)+'</p><div class="row">'+(i>0?'<button class="btn btn-ghost btn-sm" type="button" data-tour="back">Back</button>':'')+(last?'<button class="btn btn-sm" type="button" data-tour="done" id="tourMain">Done</button>':'<button class="btn btn-sm" type="button" data-tour="next" id="tourMain">Next</button>')+(!last?'<button class="btn btn-ghost btn-sm" type="button" data-tour="done">Skip tour</button>':'')+'</div>';
+  placeTour();var m=$('#tourMain');if(m)m.focus({preventScroll:true})}
+function placeTour(){
+  if(!TOUR.on)return;var s=TOUR.list[TOUR.i],el=s&&document.querySelector(s.sel),c=$('#tourCard'),ring=$('#tourRing');if(!el)return;
+  var r=el.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,ok=r.width>0&&r.height>0&&r.bottom>0&&r.top<vh;
+  var dim=$('#tourDim');ring.style.display=ok?'block':'none';dim.style.display=ok?'block':'none';
+  if(ok){var pad=6,x=r.left-pad,y=r.top-pad,w0=r.width+pad*2,h0=r.height+pad*2,rr=Math.min(w0,h0)/2;ring.style.left=x+'px';ring.style.top=y+'px';ring.style.width=w0+'px';ring.style.height=h0+'px';
+    dim.style.clipPath='path(evenodd,"M0 0H'+vw+'V'+vh+'H0Z M'+(x+rr)+' '+y+'H'+(x+w0-rr)+'A'+rr+' '+rr+' 0 0 1 '+(x+w0-rr)+' '+(y+h0)+'H'+(x+rr)+'A'+rr+' '+rr+' 0 0 1 '+(x+rr)+' '+y+'Z")'}
+  if(!ok||vw<640){c.classList.add('bottom');c.style.left=c.style.top='';return}
+  c.classList.remove('bottom');var w=Math.min(320,vw-24),h=c.offsetHeight;
+  var left=Math.max(12,Math.min(r.left+r.width/2-w/2,vw-w-12)),top=r.bottom+16;
+  if(top+h>vh-12)top=Math.max(12,r.top-h-16);
+  c.style.left=left+'px';c.style.top=top+'px'}
+function endTour(){TOUR.on=false;$('#tour').hidden=true;$('#dock').classList.remove('tour');document.removeEventListener('keydown',tourKeys,true);window.removeEventListener('resize',placeTour);window.removeEventListener('scroll',placeTour);markOb()}
+function tourKeys(e){if(!TOUR.on)return;if(e.key==='Escape'){e.preventDefault();endTour()}
+  else if(e.key==='ArrowRight'&&TOUR.i<TOUR.list.length-1&&!/input|textarea/i.test(e.target.tagName)){TOUR.i++;drawTour()}
+  else if(e.key==='ArrowLeft'&&TOUR.i>0){TOUR.i--;drawTour()}}
+$('#tourCard').addEventListener('click',function(e){var b=e.target.closest('[data-tour]');if(!b)return;var a=b.dataset.tour;
+  if(a==='next'){TOUR.i++;drawTour()}else if(a==='back'){TOUR.i--;drawTour()}else endTour()});
+$('#keptBtn').addEventListener('click',function(){state.kept=true;state.cat='All';state.fam=null;state.shown=12;drawGrid();go('collection')});
+drawKeptBadge();
 
 /* ============ MEMBER COUNTER + ANNOUNCEMENTS ============ */
 var COUNT=0,shown=0,cTimer=null;
